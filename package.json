@@ -1,6 +1,6 @@
 {
   "name": "nexus-devops-intelligence",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "private": true,
   "license": "MIT",
   "description": "Independent, read-only GitHub CI and pull request intelligence dashboard",
@@ -33,22 +33,26 @@
     "jarvis:verify": "node scripts/verify-jarvis-mcp.mjs",
     "jarvis:commit-checks": "node scripts/jarvis-commit-checks.mjs",
     "jarvis:commit-checks:mcp": "node scripts/jarvis-commit-checks-mcp.mjs",
-    "commit-checks": "node scripts/jarvis-commit-checks.mjs"
+    "commit-checks": "node scripts/jarvis-commit-checks.mjs",
+    "review:report": "node --import tsx scripts/review-report.mjs"
   },
   "dependencies": {
-    "lucide-react": "^1.73.0",
-    "next": "16.4.6",
+    "@react-three/fiber": "9.8.2",
+    "lucide-react": "^1.91.0",
+    "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
-    "@types/node": "^20.17.0",
-    "@types/react": "^19.2.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.1",
+    "@types/three": "0.187.0",
     "tailwindcss": "4.3.5",
-    "tsx": "^4.20.0",
-    "typescript": "^6.0.3",
-    "@tailwindcss/postcss": "4.3.5"
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
   },
   "type": "module",
   "engines": {

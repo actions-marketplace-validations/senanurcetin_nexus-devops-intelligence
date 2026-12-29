@@ -1,6 +1,26 @@
 # Changelog
 
-## 0.3.0 — unreleased — truncation warning and CLI help
+## 0.5.0 — 18 December 2026 — 3D signal scene, published images
+
+**Scope:** the dashboard UI and release images. The Action and CLI behave as in 0.4.0; the hosted Vercel demo is unchanged until #49.
+
+- Dashboard: 3D signal scene in the hero (three.js 0.187.0, @react-three/fiber 9.8.2) showing the loaded workflow outcomes and PR merge-state buckets as bars. Client-only, decorative with a screen-reader text twin, reduced-motion aware, static fallback without WebGL, no extra requests (PR #218). The bundle loads on browser idle and never in Save-Data mode (PR #222).
+- Release images are published to `ghcr.io/senanurcetin/nexus-devops-intelligence` (linux/amd64, linux/arm64) with an SBOM, max-mode provenance and a GitHub attestation; each is scanned before push and accepted on native Ubuntu after an anonymous pull (PR #215). `0.4.0` is published from tag `v0.4.0`, digest `sha256:994b90959dd751b1a94252e12c55529ff86728117e1bc63c338436a0f6170735` (run 50303797996). The first publish (run 50151637562) also added a `latest` tag; that version was republished without it and the old `latest`-only version was removed on 18 Dec 2026 (PR #219). No `latest` tag is added any more.
+- GHCR cleanup workflow for a stale `latest` tag or an orphaned attestation tag, guarded to never remove a release tag (PRs #219, #221).
+
+## 0.4.0 — 17 December 2026 — deploy gate, Docker acceptance on Ubuntu
+
+**Scope:** the `action.yml` GitHub Action, the `nexus-commit-checks` CLI and, for the first time, the self-hosted Community Docker setup. The hosted Vercel demo is unchanged.
+
+- Action: new input `fail-on-pending` (default `"false"`) fails the step while a check or status is still pending (#174, PR #210).
+- `examples/deploy-gate.yml`: deploy only after CI finished with no failing and no pending record (#173, PR #210).
+- `docs/COMMIT_CHECKS_JSON.md` documents every field of the CLI `--json` output; a test keeps it in sync with the code (#175, PR #211).
+- Docker: Compose acceptance and failure modes (busy port, no network, stopped daemon) run on a native Ubuntu 24.04 VM in CI on every PR, on `main` and weekly (#181, #182, PR #209).
+- Docker: base images refreshed; the image has no CRITICAL, HIGH or fixable finding; the Trivy scan fails on any fixable HIGH or CRITICAL finding; remaining records are documented (#183, PR #212).
+- Product definition, pricing proposal and launch checklist in `docs/` (PR #208). Dependency updates #205, #206.
+- The commit-checks MCP server reports the package version `0.4.0`.
+
+## 0.3.0 — 10 December 2026 — truncation warning and CLI help
 
 **Scope:** the `action.yml` GitHub Action and the `nexus-commit-checks` CLI, as in 0.2.0. The self-hosted dashboard and Docker setup are still not part of this release track.
 

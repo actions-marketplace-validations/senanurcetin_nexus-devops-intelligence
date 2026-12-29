@@ -2,11 +2,15 @@
 
 [![Node quality](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/ci.yml) [![CodeQL](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/senanurcetin/nexus-devops-intelligence/badge)](https://scorecard.dev/viewer/?uri=github.com/senanurcetin/nexus-devops-intelligence) [![Release](https://img.shields.io/github/v/release/senanurcetin/nexus-devops-intelligence)](https://github.com/senanurcetin/nexus-devops-intelligence/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+Maintained by [Senanur Çetin](https://senanur-cetin.vercel.app/). [Projects and case studies](https://senanur-cetin.vercel.app/projects).
+
 ## At a glance
 
 **What it is:** a read-only GitHub API integration for public repositories. It samples recent GitHub Actions runs and open pull requests, and reports the check/status records for one exact commit SHA — with source links and explicit unknown/partial states instead of guesses.
 
 **What it is not:** it never writes to GitHub, needs no token or GitHub App install, and reads no private repositories.
+
+**Who it is for and what it costs:** open-source maintainers and small teams on GitHub Actions. The software is free (MIT). Optional fixed-price services: Snapshot review USD 150, Review Pack USD 450, Assisted self-hosted install USD 300 ([details](docs/PRODUCT_DEFINITION.md), [prices](docs/pricing.json)).
 
 ### Quick start (GitHub Action) — [Marketplace](https://github.com/marketplace/actions/nexus-commit-checks)
 
@@ -20,15 +24,16 @@ permissions:
 
 steps:
   - id: nexus
-    uses: senanurcetin/nexus-devops-intelligence@v0.2.0
+    uses: senanurcetin/nexus-devops-intelligence@v0.5.0
     with:
       repository: owner/repo        # default: the current repository
       sha: ${{ github.sha }}        # default: PR head SHA, else github.sha
       fail-on-failure: "true"       # fail the step if a failing record is observed
+      fail-on-pending: "false"      # "true": also fail while a record is still pending
   - run: echo "failing=${{ steps.nexus.outputs.failure-count }} coverage=${{ steps.nexus.outputs.coverage }}"
 ```
 
-Outputs: `coverage`, `failure-count`, `pending-count`, `success-count`. When the action targets the commit its own workflow is running on, that workflow appears as pending.
+Outputs: `coverage`, `failure-count`, `pending-count`, `success-count`. When the action targets the commit its own workflow is running on, that workflow appears as pending, so `fail-on-pending: "true"` would always fail there; use it on another workflow's commit (for example a deploy gate, see [`examples/deploy-gate.yml`](examples/deploy-gate.yml)).
 
 **Example job summary** — real output for commit [`2397f4b`](https://github.com/senanurcetin/nexus-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261) of this repository, where CodeQL failed (with `fail-on-failure: "true"` the step exits 1):
 
@@ -53,7 +58,7 @@ node scripts/jarvis-commit-checks.mjs owner/repo FULL_COMMIT_SHA
 node scripts/jarvis-commit-checks.mjs --json owner/repo FULL_COMMIT_SHA
 ```
 
-Both informational flags exit `0` without contacting GitHub. For commit checks, `0` means no failing record in the available sample, `1` means at least one failing record, `2` means a usage or validation error, and `3` means no verified source.
+`--json` prints a stable object; every field is described in [`docs/COMMIT_CHECKS_JSON.md`](docs/COMMIT_CHECKS_JSON.md). Both informational flags exit `0` without contacting GitHub. For commit checks, `0` means no failing record in the available sample, `1` means at least one failing record, `2` means a usage or validation error, and `3` means no verified source.
 
 Anonymous GitHub API requests are rate-limited by GitHub (60 requests/hour per IP), so large or repeated audits can return partial results.
 
@@ -70,12 +75,36 @@ npm run dev
 # open http://localhost:3000 and enter owner/repo
 ```
 
+### Quick start (self-hosted Docker)
+
+Requires Docker Engine 28+ (older engines can expose localhost-published ports). No token, no Node.js on the host.
+
+```bash
+git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
+cd nexus-devops-intelligence
+git checkout v0.5.0
+docker compose up -d --build
+docker compose port nexus 3000   # must print 127.0.0.1:3000
+# open http://127.0.0.1:3000 ; stop with: docker compose down
+```
+
+Or skip the build and use the published image (linux/amd64 and linux/arm64, SBOM and signed build provenance):
+
+```bash
+docker pull ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0
+docker tag ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 nexus-devops-community:local
+docker compose up -d --no-build   # run inside the v0.5.0 checkout, which holds compose.yaml
+gh attestation verify oci://ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 --repo senanurcetin/nexus-devops-intelligence   # optional
+```
+
+Every change is accepted on a native Ubuntu 24.04 VM and the image is scanned for vulnerabilities ([Docker acceptance](.github/workflows/docker-acceptance.yml), [vulnerability note](docs/IMAGE_VULNERABILITY_NOTE_2026-12-17.md)). Details and limits: [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
+
 ### Support
 
 - Questions: [GitHub Discussions](https://github.com/senanurcetin/nexus-devops-intelligence/discussions). Bugs: [open an issue](https://github.com/senanurcetin/nexus-devops-intelligence/issues/new/choose). Full guide: [SUPPORT.md](SUPPORT.md).
 - Direct contact: senanur.cetin.work@gmail.com.
 - Security reports: follow [SECURITY.md](SECURITY.md) — never post tokens or private CI logs in public issues.
-- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Self-hosted Docker candidate (not yet accepted): [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Self-hosted Docker guide: [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
 
 ## GitHub integration
 
@@ -88,6 +117,7 @@ NEXUS DevOps Intelligence is a **read-only integration with the GitHub REST API*
 | GitHub Action / `nexus-commit-checks` CLI | `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status` |
 | Dashboard: Actions sample, trends, failed-run detail | `/repos/{owner}/{repo}/actions/runs`, `/repos/{owner}/{repo}/actions/runs/{id}/attempts/{n}/jobs` |
 | Dashboard: open PR sample and PR verification | `/repos/{owner}/{repo}/pulls`, `/repos/{owner}/{repo}/pulls/{number}`, `/repos/{owner}/{repo}/pulls/{number}/reviews`, `/repos/{owner}/{repo}/commits/{sha}/check-runs` |
+| Customer review report (`npm run review:report`) | `/repos/{owner}/{repo}/actions/runs`, `/repos/{owner}/{repo}/pulls`, `/repos/{owner}/{repo}/pulls/{number}`, `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status`, `/repos/{owner}/{repo}/contents/.github/workflows`, `/repos/{owner}/{repo}/contents/.github/workflows/{file}` |
 | Maintainer audit scripts (`scripts/oss-*.mjs`) | `/repos/{owner}/{repo}`, `/users/{username}`, `/search/issues` |
 
 **Authentication model**
@@ -107,7 +137,7 @@ is enough. The project requests no write scope and stores no credentials.
 **Rate limits:** GitHub allows 60 anonymous requests per hour per IP and 1,000
 per hour per repository for `GITHUB_TOKEN`. The integration keeps request counts
 bounded (at most six upstream requests per PR-sample cache miss, two per commit
-check, one page per list call, no automatic pagination), caches web responses
+check, at most 18 per customer review report including 1 workflow listing and up to 8 workflow files, one page per list call, no automatic pagination), caches web responses
 for two minutes, honours `Retry-After` and `x-ratelimit-remaining`, and reports
 HTTP 403/429 as an explicit `rate_limited` state instead of partial data.
 
