@@ -1,14 +1,24 @@
 # Changelog
 
-## Unreleased — NEXUSENA identifiers
+## 0.6.0 — 31 December 2026 — NEXUSENA names
 
-**Scope:** names only. Behaviour and fields are unchanged.
+**Scope:** NEXUS is now NEXUSENA in the GitHub Action, the CLI, the self-hosted setup and the container image. The release also has the review report command and one fix to the advice for pending checks. Output fields are unchanged.
+
+### New and fixed
+
+- `npm run review:report -- owner/name` writes a review report for a public repository as JSON, Markdown and print-ready HTML (PR #228). It reads anonymously, with at most 18 requests, and includes facts about workflow files such as missing permissions or timeouts (PR #229). It is not a security audit.
+- A pending check or status no longer gets the advice for a failed one (PR #230).
+- Dependencies: Next.js 16.5.3 and lucide-react 1.94.0 (PR #234).
+
+### New names
 
 - Schema ids start with `nexusena.` (`nexusena.devops.commit-checks/v1`, `nexusena.devops.jarvis-digest/v1`, `nexusena.devops.watchlist/v1`, `nexusena.devops.local-check/v1`, `nexusena.devops.pricing/v1`, `nexusena.review-report/v1`). **Consumers that compare the id must accept the new one.**
 - The CLI is `nexusena-commit-checks`. Settings are `NEXUSENA_*`; the settings that installed services use are still read under their `NEXUS_*` name when the new one is not set.
 - Response headers are `X-Nexusena-Rate-Limit-Source` and `X-Nexusena-Rate-Limit-Mode`.
 - Compose service `nexusena`, image `nexusena-devops-community`. Before updating a running Compose installation, run `docker compose down` with the old checkout, because the old container holds port 3000.
-- The repository is `senanurcetin/nexusena-devops-intelligence`. GitHub redirects old web and git addresses, but **not** the `uses:` line of a workflow: change it to `senanurcetin/nexusena-devops-intelligence@v0.5.0` or newer.
+- The repository is `senanurcetin/nexusena-devops-intelligence`. GitHub redirects old web and git addresses, but **not** the `uses:` line of a workflow: change it to `senanurcetin/nexusena-devops-intelligence@v0.6.0`.
+- The Action's name is "NEXUSENA commit checks" (it was "NEXUS commit checks").
+- Images from 0.6.0 on are published to `ghcr.io/senanurcetin/nexusena-devops-intelligence`. The `0.4.0` and `0.5.0` images stay at `ghcr.io/senanurcetin/nexus-devops-intelligence`.
 - Windows task `NEXUSENA-DevOps-Local` and systemd unit `nexusena-devops.service`. The installers replace the old ones; tasks and units that are not reinstalled still start through the old script names.
 
 ## 0.5.0 — 18 December 2026 — 3D signal scene, published images
