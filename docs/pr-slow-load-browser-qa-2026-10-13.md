@@ -1,4 +1,4 @@
-# NEXUS — PR slow-load UX and bounded concurrency QA
+# NEXUSENA — PR slow-load UX and bounded concurrency QA
 
 **Date:** 13 October 2026  
 **Branch:** `feat/pr-slow-load-feedback`  
@@ -6,7 +6,7 @@
 
 ## User-facing change
 
-- After **2.5 seconds of the current PR request still loading**, the PR panel displays a clear, non-blocking message: NEXUS is still waiting for GitHub PR details and checks at most two at a time to reduce API load.
+- After **2.5 seconds of the current PR request still loading**, the PR panel displays a clear, non-blocking message: NEXUSENA is still waiting for GitHub PR details and checks at most two at a time to reduce API load.
 - The corresponding accessible `role=status` message announces that PR checks are taking longer. The already-independent Actions panel remains available.
 - When PR data or an error arrives, the slow-load hint clears. A new repository selection or PR refresh resets the hint and its timer; old requests cannot show the warning or overwrite the new repository.
 - **This is client-side feedback, not an estimate, progress percentage, retry or deadline.** No new GitHub calls or timers that trigger a fetch.
@@ -52,6 +52,6 @@ Browser scripts and injected axe-core were used for **manual** QA and not added 
 
 - A delayed PR result can still be slow; the new hint **does not** shorten or retry upstream calls.
 - Measured fixture latency is **not** a real network performance guarantee.
-- Automated accessibility scans do not substitute for human NVDA/VoiceOver examination: [issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5).
-- Platform-wide WAF and Hobby pricing approval are still outstanding: [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+- Automated accessibility scans do not substitute for human NVDA/VoiceOver examination: [issue #5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5).
+- Platform-wide WAF and Hobby pricing approval are still outstanding: [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 - No GitHub Actions, CircleCI, auto-deploy, public preview or WAF activation was performed.

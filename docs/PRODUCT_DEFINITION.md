@@ -1,6 +1,6 @@
-# NEXUS DevOps Intelligence - product definition
+# NEXUSENA DevOps Intelligence - product definition
 
-Status: 18 Dec 2026. Current release: 0.5.0. Prices: owner-approved 18 Dec 2026 ([`pricing.json`](pricing.json)); every other commercial item is a proposal waiting for Sena. Launch tracking: [`LAUNCH_CHECKLIST.md`](LAUNCH_CHECKLIST.md).
+Status: 31 Dec 2026. Current release: 0.6.0. Prices: owner-approved 18 Dec 2026 ([`pricing.json`](pricing.json)); every other commercial item is a proposal waiting for Sena. Launch tracking: [`LAUNCH_CHECKLIST.md`](LAUNCH_CHECKLIST.md).
 
 ## One sentence
 
@@ -32,7 +32,7 @@ Not for: enterprises that need SSO, audit retention, private-repository SaaS hos
 | --- | --- | --- |
 | Web explorer (Next.js) | Live on Vercel Hobby as a public, non-commercial demo | Public repositories, read-only, rate-limited |
 | Self-hosted Docker (Community) | Image builds in CI; acceptance on native Ubuntu tracked in L5-L7 | Localhost-only, no token needed, read-only root FS, non-root distroless runtime |
-| CLI `nexus-commit-checks` | Shipped | JSON output; schema documented in L2 |
+| CLI `nexusena-commit-checks` | Shipped | JSON output; schema documented in L2 |
 | GitHub Action (`action.yml`) | Shipped | Deploy gate; pending-checks input in L4 |
 | MCP server for agents | Shipped | Read-only tools, used by Jarvis |
 

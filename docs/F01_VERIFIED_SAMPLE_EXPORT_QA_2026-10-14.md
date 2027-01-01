@@ -1,6 +1,6 @@
 # F-01 — verified sample CSV/JSON export QA
 
-**Date:** 14 October 2026 · **Scope:** NEXUS DevOps Intelligence. **GitHub code-only**; no protected Preview or Production redeployment.
+**Date:** 14 October 2026 · **Scope:** NEXUSENA DevOps Intelligence. **GitHub code-only**; no protected Preview or Production redeployment.
 
 ## Feature and data contract
 
@@ -11,7 +11,7 @@ Two accessible browser-only actions — **Export CSV** and **Export JSON** — d
 - The browser receipt timestamps are stored as UTC instants (instead of locale-only display strings); UI continues rendering local clock time for the user. The file includes separate `actions.received_at_utc`, `pull_requests.received_at_utc`, and `exported_at_utc`; these are **response/download times**, not original GitHub event timestamps.
 - JSON contains only explicit, verified public fields and does not spread arbitrary unknown response properties. CSV has a fixed column schema, source metadata rows (including zero-record selections), and precisely the **filtered** records; it is UTF-8 BOM-prefixed for common spreadsheet import support.
 - CSV rows are always quoted, inner quotes doubled; C0/C1 control characters and bidi formatting controls are neutralized. Strings with leading spreadsheet formula characters (`=`, `+`, `-`, `@`), even after leading spaces, are prefixed with a literal apostrophe to prevent formula interpretation. Filenames use only validated `owner/repo` plus UTC seconds and the requested extension.
-- Controls work entirely on existing React state via `Blob`, `URL.createObjectURL` and a temporary download anchor; object URLs are later revoked. Selecting a filter or downloading **does not** contact either NEXUS API, GitHub, Redis, or Vercel.
+- Controls work entirely on existing React state via `Blob`, `URL.createObjectURL` and a temporary download anchor; object URLs are later revoked. Selecting a filter or downloading **does not** contact either NEXUSENA API, GitHub, Redis, or Vercel.
 
 ## Manual CI-free validation (disposable Vercel Sandbox)
 
@@ -35,4 +35,4 @@ Browser fixtures were deterministic, client-intercepted data; their fake titles,
 
 - No GitHub Actions, CircleCI, auto-deployment, paid service, new runtime dependency, server route, credential access, live shared Upstash command/load, actual protected Preview GET, or Production deployment.
 - This feature is merged to GitHub only once reviewed; **the existing READY protected Preview at `599ced7` and older Production at `74cd0e3` do not contain the new export feature**. Deployments remain subject to separate exact-SHA owner authorization.
-- Real protected Preview UI/functional acceptance remains open under R-04 (previous legacy screenshot is **not** acceptance of the current protected Preview), and human Safari/VoiceOver/NVDA/device acceptance is not proven. Redis independent Vercel cross-instance issue [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) stays OPEN; user specifically declined stressing the shared Upstash Free quota.
+- Real protected Preview UI/functional acceptance remains open under R-04 (previous legacy screenshot is **not** acceptance of the current protected Preview), and human Safari/VoiceOver/NVDA/device acceptance is not proven. Redis independent Vercel cross-instance issue [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) stays OPEN; user specifically declined stressing the shared Upstash Free quota.

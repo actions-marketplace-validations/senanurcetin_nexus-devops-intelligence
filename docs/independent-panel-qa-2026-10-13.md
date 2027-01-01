@@ -1,4 +1,4 @@
-# Independent NEXUS panel loading and edge rate-limit QA
+# Independent NEXUSENA panel loading and edge rate-limit QA
 
 **Verification date:** 13 October 2026  
 **Branch:** `feat/accessible-panel-resilience`  
@@ -6,7 +6,7 @@
 
 ## Changes
 
-- Extracted public browser response processing into `src/lib/nexus-panel-request.ts`; added six offline unit tests.
+- Extracted public browser response processing into `src/lib/nexusena-panel-request.ts`; added six offline unit tests.
 - GitHub Actions and PR panels now render their respective results as each request finishes, rather than waiting for both.
 - Cancelled/stale requests are ignored after a repository switch.
 - When the Vercel WAF returns an HTTP 429 HTML body, the interface displays a safe and specific retry message instead of an HTML/JSON parsing exception.
@@ -32,5 +32,5 @@ The earlier Tailwind 4 contrast audit also found zero automated violations at 37
 ## Remaining work / limitations
 
 - The result demonstrates no observed regressions in the tested Chromium modes; it is not a complete accessibility conformance certificate. Human screen-reader, comprehensive keyboard-only and Firefox/WebKit tests are still pending.
-- Vercel's process-local request gate does not provide cross-instance rate limiting. The platform WAF release blocker remains [issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+- Vercel's process-local request gate does not provide cross-instance rate limiting. The platform WAF release blocker remains [issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 - The test never deployed a publicly accessible URL and never made GitHub Actions or CircleCI calls.

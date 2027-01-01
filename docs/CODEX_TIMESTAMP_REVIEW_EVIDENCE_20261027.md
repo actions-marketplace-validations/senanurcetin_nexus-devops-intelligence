@@ -11,7 +11,7 @@
 - Çıktı: altı adet somut sentetik sınır durumu ve beklenen kabul/ret yanıtı. Codex kaynak metninde yeni bir hata tespit etmediğini belirtti.
 - Başarılı kaynak-metin incelemesi öncesindeki doğrudan repo okuma denemesi **Windows error 5 / `helper_sandbox_lock_failed`** nedeniyle başarısızdı. Bu nedenle **Codex'in dosyayı terminalden okuyarak test ettiği iddia edilmez**.
 - Çalışma esnasında ücretli bulut işlemi, Production değişikliği, GitHub Actions veya Codex'ten doğrudan PR/commit gerçekleştirme olmadı.
-- Codex'in önerdiği altı fikstür, ayrı test dalında **ChatGPT/GitHub araçları aracılığıyla** `tests/nexus-panel-timestamps.test.mjs` dosyasına işlendi. Testi gerçekten çalıştıran araç ile öneriyi üreten araç birbirinden ayrı olarak raporlanır.
+- Codex'in önerdiği altı fikstür, ayrı test dalında **ChatGPT/GitHub araçları aracılığıyla** `tests/nexusena-panel-timestamps.test.mjs` dosyasına işlendi. Testi gerçekten çalıştıran araç ile öneriyi üreten araç birbirinden ayrı olarak raporlanır.
 
 ## Codex'in önerdiği test girdileri
 
@@ -24,14 +24,14 @@
 | `2026-10-13T11:00:60Z` | Ret | Artık saniye değeri JavaScript Date tarafından kabul edilmez |
 | `2026-10-13T11:00:00z` | Ret | Büyük harfli `Z` zorunludur |
 
-İki örnekleme türü de (`isPublicActionsSample`, `isPublicPullSample`) aynı değerlerle sınanır. Bu sınır durumları genel tarih standardına dair garanti değildir; mevcut NEXUS kaynak doğrulayıcısının açıkça uyguladığı biçim sözleşmesinin regresyon testleridir.
+İki örnekleme türü de (`isPublicActionsSample`, `isPublicPullSample`) aynı değerlerle sınanır. Bu sınır durumları genel tarih standardına dair garanti değildir; mevcut NEXUSENA kaynak doğrulayıcısının açıkça uyguladığı biçim sözleşmesinin regresyon testleridir.
 
 ## Ayrım: Codex üretimi / test / kaynak teslimatı
 
 - **Codex tarafından gerçekleştirilen:** public fonksiyon metni üzerinde 6 fikstürün ve beklenen sonuçların önerilmesi.
 - **Codex tarafından gerçekleştirilMEyen:** terminalde kod okuma, dosya düzenleme, test çalıştırma, commit, PR oluşturma, depolama veya deploy.
 - **Bağımsız doğrulama:** yalnızca gerçekten çalıştırılan yerel Node/npm komutlarının başarı/başarısızlık kayıtlarıyla raporlanacaktır.
-- **Açık kaynak bağlantıları:** [orijinal kod ve Türkçe eğitim (#90)](https://github.com/senanurcetin/nexus-devops-intelligence/pull/90), [Next.js güvenlik yaması (#91)](https://github.com/senanurcetin/nexus-devops-intelligence/pull/91).
+- **Açık kaynak bağlantıları:** [orijinal kod ve Türkçe eğitim (#90)](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/90), [Next.js güvenlik yaması (#91)](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/91).
 - **Video kanıtı:** henüz çekilmedi. Örnek video çekim planı ilk eğitimde bulunuyor. Uydurma ekran kaydı paylaşılmadı.
 
 ## Sonraki gerçek Codex kodlama gösterimi için

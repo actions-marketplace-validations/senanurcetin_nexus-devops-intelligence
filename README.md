@@ -1,6 +1,6 @@
-# NEXUS DevOps Intelligence
+# NEXUSENA DevOps Intelligence
 
-[![Node quality](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/ci.yml) [![CodeQL](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexus-devops-intelligence/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/senanurcetin/nexus-devops-intelligence/badge)](https://scorecard.dev/viewer/?uri=github.com/senanurcetin/nexus-devops-intelligence) [![Release](https://img.shields.io/github/v/release/senanurcetin/nexus-devops-intelligence)](https://github.com/senanurcetin/nexus-devops-intelligence/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node quality](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/workflows/ci.yml) [![CodeQL](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/senanurcetin/nexusena-devops-intelligence/badge)](https://scorecard.dev/viewer/?uri=github.com/senanurcetin/nexusena-devops-intelligence) [![Release](https://img.shields.io/github/v/release/senanurcetin/nexusena-devops-intelligence)](https://github.com/senanurcetin/nexusena-devops-intelligence/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Maintained by [Senanur Çetin](https://senanur-cetin.vercel.app/). [Projects and case studies](https://senanur-cetin.vercel.app/projects).
 
@@ -12,7 +12,7 @@ Maintained by [Senanur Çetin](https://senanur-cetin.vercel.app/). [Projects and
 
 **Who it is for and what it costs:** open-source maintainers and small teams on GitHub Actions. The software is free (MIT). Optional fixed-price services: Snapshot review USD 150, Review Pack USD 450, Assisted self-hosted install USD 300 ([details](docs/PRODUCT_DEFINITION.md), [prices](docs/pricing.json)).
 
-### Quick start (GitHub Action) — [Marketplace](https://github.com/marketplace/actions/nexus-commit-checks)
+### Quick start (GitHub Action) — [Marketplace](https://github.com/marketplace/actions/nexusena-commit-checks)
 
 Summarize the checks and commit statuses on a commit inside any workflow. The action only sends GET requests to `api.github.com`, needs no `npm install`, and writes a table to the job summary.
 
@@ -23,23 +23,23 @@ permissions:
   statuses: read
 
 steps:
-  - id: nexus
-    uses: senanurcetin/nexus-devops-intelligence@v0.5.0
+  - id: nexusena
+    uses: senanurcetin/nexusena-devops-intelligence@v0.6.0
     with:
       repository: owner/repo        # default: the current repository
       sha: ${{ github.sha }}        # default: PR head SHA, else github.sha
       fail-on-failure: "true"       # fail the step if a failing record is observed
       fail-on-pending: "false"      # "true": also fail while a record is still pending
-  - run: echo "failing=${{ steps.nexus.outputs.failure-count }} coverage=${{ steps.nexus.outputs.coverage }}"
+  - run: echo "failing=${{ steps.nexusena.outputs.failure-count }} coverage=${{ steps.nexusena.outputs.coverage }}"
 ```
 
 Outputs: `coverage`, `failure-count`, `pending-count`, `success-count`. When the action targets the commit its own workflow is running on, that workflow appears as pending, so `fail-on-pending: "true"` would always fail there; use it on another workflow's commit (for example a deploy gate, see [`examples/deploy-gate.yml`](examples/deploy-gate.yml)).
 
-**Example job summary** — real output for commit [`2397f4b`](https://github.com/senanurcetin/nexus-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261) of this repository, where CodeQL failed (with `fail-on-failure: "true"` the step exits 1):
+**Example job summary** — real output for commit [`2397f4b`](https://github.com/senanurcetin/nexusena-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261) of this repository, where CodeQL failed (with `fail-on-failure: "true"` the step exits 1):
 
-> ### NEXUS commit checks
+> ### NEXUSENA commit checks
 >
-> `senanurcetin/nexus-devops-intelligence@2397f4ba1000` · coverage: **both_sources**
+> `senanurcetin/nexusena-devops-intelligence@2397f4ba1000` · coverage: **both_sources**
 >
 > | Failing | Pending | Passing |
 > | --- | --- | --- |
@@ -47,7 +47,7 @@ Outputs: `coverage`, `failure-count`, `pending-count`, `success-count`. When the
 >
 > | Provider | Outcome | Check | Next step |
 > | --- | --- | --- | --- |
-> | other | failure | [CodeQL](https://github.com/senanurcetin/nexus-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261/checks) | Open the original check or commit-status details; this summary does not include logs. |
+> | other | failure | [CodeQL](https://github.com/senanurcetin/nexusena-devops-intelligence/commit/2397f4ba10001e3126760ba8b033cad43658b261/checks) | Open the original check or commit-status details; this summary does not include logs. |
 
 ### Quick start (commit-checks CLI)
 
@@ -68,8 +68,8 @@ Anonymous GitHub API requests are rate-limited by GitHub (60 requests/hour per I
 Requires Node.js 22.16+.
 
 ```bash
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 npm ci
 npm run dev
 # open http://localhost:3000 and enter owner/repo
@@ -80,41 +80,41 @@ npm run dev
 Requires Docker Engine 28+ (older engines can expose localhost-published ports). No token, no Node.js on the host.
 
 ```bash
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
-git checkout v0.5.0
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
+git checkout v0.6.0
 docker compose up -d --build
-docker compose port nexus 3000   # must print 127.0.0.1:3000
+docker compose port nexusena 3000   # must print 127.0.0.1:3000
 # open http://127.0.0.1:3000 ; stop with: docker compose down
 ```
 
 Or skip the build and use the published image (linux/amd64 and linux/arm64, SBOM and signed build provenance):
 
 ```bash
-docker pull ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0
-docker tag ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 nexus-devops-community:local
-docker compose up -d --no-build   # run inside the v0.5.0 checkout, which holds compose.yaml
-gh attestation verify oci://ghcr.io/senanurcetin/nexus-devops-intelligence:0.5.0 --repo senanurcetin/nexus-devops-intelligence   # optional
+docker pull ghcr.io/senanurcetin/nexusena-devops-intelligence:0.6.0
+docker tag ghcr.io/senanurcetin/nexusena-devops-intelligence:0.6.0 nexusena-devops-community:local
+docker compose up -d --no-build   # run inside the v0.6.0 checkout, which holds compose.yaml
+gh attestation verify oci://ghcr.io/senanurcetin/nexusena-devops-intelligence:0.6.0 --repo senanurcetin/nexusena-devops-intelligence   # optional
 ```
 
 Every change is accepted on a native Ubuntu 24.04 VM and the image is scanned for vulnerabilities ([Docker acceptance](.github/workflows/docker-acceptance.yml), [vulnerability note](docs/IMAGE_VULNERABILITY_NOTE_2026-12-17.md)). Details and limits: [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
 
 ### Support
 
-- Questions: [GitHub Discussions](https://github.com/senanurcetin/nexus-devops-intelligence/discussions). Bugs: [open an issue](https://github.com/senanurcetin/nexus-devops-intelligence/issues/new/choose). Full guide: [SUPPORT.md](SUPPORT.md).
+- Questions: [GitHub Discussions](https://github.com/senanurcetin/nexusena-devops-intelligence/discussions). Bugs: [open an issue](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/new/choose). Full guide: [SUPPORT.md](SUPPORT.md).
 - Direct contact: senanur.cetin.work@gmail.com.
 - Security reports: follow [SECURITY.md](SECURITY.md) — never post tokens or private CI logs in public issues.
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Self-hosted Docker guide: [docs/COMMUNITY_SELF_HOSTED.md](docs/COMMUNITY_SELF_HOSTED.md).
 
 ## GitHub integration
 
-NEXUS DevOps Intelligence is a **read-only integration with the GitHub REST API**
+NEXUSENA DevOps Intelligence is a **read-only integration with the GitHub REST API**
 (`https://api.github.com`, API version `2022-11-28`). It never sends `POST`,
 `PATCH`, `PUT` or `DELETE` requests and uses no GraphQL mutations.
 
 | Surface | GitHub REST endpoints (all `GET`) |
 | --- | --- |
-| GitHub Action / `nexus-commit-checks` CLI | `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status` |
+| GitHub Action / `nexusena-commit-checks` CLI | `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status` |
 | Dashboard: Actions sample, trends, failed-run detail | `/repos/{owner}/{repo}/actions/runs`, `/repos/{owner}/{repo}/actions/runs/{id}/attempts/{n}/jobs` |
 | Dashboard: open PR sample and PR verification | `/repos/{owner}/{repo}/pulls`, `/repos/{owner}/{repo}/pulls/{number}`, `/repos/{owner}/{repo}/pulls/{number}/reviews`, `/repos/{owner}/{repo}/commits/{sha}/check-runs` |
 | Customer review report (`npm run review:report`) | `/repos/{owner}/{repo}/actions/runs`, `/repos/{owner}/{repo}/pulls`, `/repos/{owner}/{repo}/pulls/{number}`, `/repos/{owner}/{repo}/commits/{sha}/check-runs`, `/repos/{owner}/{repo}/commits/{sha}/status`, `/repos/{owner}/{repo}/contents/.github/workflows`, `/repos/{owner}/{repo}/contents/.github/workflows/{file}` |
@@ -127,7 +127,7 @@ NEXUS DevOps Intelligence is a **read-only integration with the GitHub REST API*
 - The GitHub Action uses the workflow's `GITHUB_TOKEN` by default (pass
   `token: ""` to run anonymously). The token is sent only as a `Bearer` header to
   `api.github.com`, only for the two read requests above, and never logged.
-- The CLI uses `NEXUS_GITHUB_TOKEN` only when `NEXUS_DEVOPS_ALLOW_GITHUB_TOKEN=1`
+- The CLI uses `NEXUSENA_GITHUB_TOKEN` only when `NEXUSENA_DEVOPS_ALLOW_GITHUB_TOKEN=1`
   is also set. No GitHub App or OAuth App installation is needed.
 
 **Scopes and permissions:** read-only. In a workflow, `permissions: checks: read`
@@ -178,7 +178,7 @@ npm run build
 **Source-quality workflow (30 Oct 2026):** PRs and `main` pushes run the existing
 [read-only Node quality workflow](.github/workflows/ci.yml), with `npm ci`,
 `npm test`, `npm run typecheck` and `npm run build` on Node 24. The
-[verified PR #100 run](https://github.com/senanurcetin/nexus-devops-intelligence/actions/runs/41116629184)
+[verified PR #100 run](https://github.com/senanurcetin/nexusena-devops-intelligence/actions/runs/41116629184)
 completed successfully with 389/389 tests. This is **not** live runtime,
 Docker/Ubuntu, accessibility, Preview/Production or release acceptance.
 Developers may also reproduce these commands locally with the locked `tsx`

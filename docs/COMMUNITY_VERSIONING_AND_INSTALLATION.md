@@ -1,14 +1,14 @@
-# NEXUS Community — version and installation acceptance
+# NEXUSENA Community — version and installation acceptance
 
-**Status — 18 October 2026: UNRELEASED / NO-GO.** The source manifests declare `0.2.0` for the separate Action/CLI release track (below), but a manifest value is **not** a Git tag, GitHub Release, tested Docker image, or approved installer. No Community release has been published. Draft [PR #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) and [OS acceptance issue #81](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81) remain open. Hosted Vercel Preview/Production approvals are separate.
+**Status — 18 October 2026: UNRELEASED / NO-GO.** The source manifests declare `0.2.0` for the separate Action/CLI release track (below), but a manifest value is **not** a Git tag, GitHub Release, tested Docker image, or approved installer. No Community release has been published. Draft [PR #80](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/80) and [OS acceptance issue #81](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/81) remain open. Hosted Vercel Preview/Production approvals are separate.
 
 ## Action/CLI release track (added 4 November 2026)
 
-The `action.yml` GitHub Action and the `nexus-commit-checks` CLI are released separately from the Docker Community installer. A tag such as `v0.2.0` covers **only** these two surfaces. Required gates on the exact full 40-character tagged commit: green GitHub Actions for `npm test`, typecheck and production build, CodeQL, and the composite-action self-test. The Docker installer, hosted Preview and Production remain governed by the rest of this document and stay UNRELEASED / NO-GO until their own gates pass.
+The `action.yml` GitHub Action and the `nexusena-commit-checks` CLI are released separately from the Docker Community installer. A tag such as `v0.2.0` covers **only** these two surfaces. Required gates on the exact full 40-character tagged commit: green GitHub Actions for `npm test`, typecheck and production build, CodeQL, and the composite-action self-test. The Docker installer, hosted Preview and Production remain governed by the rest of this document and stay UNRELEASED / NO-GO until their own gates pass.
 
 ## Version identity — fail closed
 
-1. For every proposed candidate, record the **full 40-character** Git commit SHA, date, source branch, Node/npm versions, Docker **server** version, Compose version, OS, image digest and test evidence. A floating branch or `nexus-devops-community:local` tag does **not** identify immutable source.
+1. For every proposed candidate, record the **full 40-character** Git commit SHA, date, source branch, Node/npm versions, Docker **server** version, Compose version, OS, image digest and test evidence. A floating branch or `nexusena-devops-community:local` tag does **not** identify immutable source.
 2. Keep `package.json.version`, `package-lock.json.version`, and `package-lock.json.packages[""].version` identical. Use `npm ci` rather than `npm install` for acceptance; no dependency or lockfile mutation is permitted during a release verification run.
 3. Use an explicitly identified release candidate and semantic version (an `-alpha.N` prerelease if still experimental) **only after** the candidate passes the required gates. Do not tag or publish an unverified version. The current `0.1.0` is package metadata, **not** evidence of a released `v0.1.0`.
 4. Before a future public tag, reconcile the draft branch with the then-current `main`; require a clean reviewable diff, passed exact-SHA source QA, and completed Windows/Ubuntu installation/security acceptance. Obtain explicit release authorization before creating a tag or GitHub Release.
@@ -19,8 +19,8 @@ The `action.yml` GitHub Action and the `nexus-commit-checks` CLI are released se
 The following checkout is for inspecting an **unreleased draft**, not a recommendation to deploy it as a public service:
 
 ```sh
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 git fetch origin feat/community-localhost-docker-20261015
 git checkout --detach <reviewed-full-40-character-commit-sha>
 git rev-parse HEAD
@@ -44,7 +44,7 @@ Replace the placeholder with the exact full SHA selected for QA; confirm it matc
 
 ## Docker-only verification and rollback
 
-A Docker user **does not need Node.js/npm installed on the host** to build or run Compose. Check `docker version` (the **Server** section), `docker compose version`, `docker compose config`, `docker compose up --build -d`, `docker compose ps`, `docker compose port nexus 3000`, and `docker compose exec -T nexus id` for actual `uid=1000(node)`. The host binding must be exactly loopback. Keep the port on 3000 unless you intentionally change the Compose mapping and test the new value.
+A Docker user **does not need Node.js/npm installed on the host** to build or run Compose. Check `docker version` (the **Server** section), `docker compose version`, `docker compose config`, `docker compose up --build -d`, `docker compose ps`, `docker compose port nexusena 3000`, and `docker compose exec -T nexus id` for actual `uid=1000(node)`. The host binding must be exactly loopback. Keep the port on 3000 unless you intentionally change the Compose mapping and test the new value.
 
 From the **same host**, use the platform's HTTP client; inspect statuses and headers without supplying valid repositories:
 

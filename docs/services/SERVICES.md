@@ -1,6 +1,6 @@
 # Paid services
 
-Three fixed-price services around the free, MIT-licensed NEXUS DevOps Intelligence. Prices are owner-approved
+Three fixed-price services around the free, MIT-licensed NEXUSENA DevOps Intelligence. Prices are owner-approved
 (18 Dec 2026, source: [`../pricing.json`](../pricing.json)). **Delivery targets, sales channel, refund rule and terms
 are proposals, waiting for Sena.** Service terms draft: `SERVICE_TERMS_DRAFT.md` (M7).
 
@@ -76,7 +76,7 @@ GitHub account.
 
 **You get**
 - A step-by-step install runbook for the self-hosted Community edition: pull the signed image
-  `ghcr.io/senanurcetin/nexus-devops-intelligence`, verify its attestation, start it with Docker Compose bound to
+  `ghcr.io/senanurcetin/nexusena-devops-intelligence`, verify its attestation, start it with Docker Compose bound to
   `127.0.0.1` only, and check it with the built-in acceptance script.
 - Optional: a screen-share session that **you** schedule, in which you run the commands and we guide. We never take
   remote control.

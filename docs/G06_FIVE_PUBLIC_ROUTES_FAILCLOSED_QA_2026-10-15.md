@@ -1,6 +1,6 @@
 # G06 — All five public API routes must fail closed on Redis
 
-**Date:** 2026-10-15 · **Only project:** senanurcetin/nexus-devops-intelligence.
+**Date:** 2026-10-15 · **Only project:** senanurcetin/nexusena-devops-intelligence.
 **Executable source SHA:** `3c7ad3e348d71cdea8bdf90b8cbc63bb2624c4f3`.
 **Scope:** source-only endpoint safety regression, **NOT** actual two-Vercel-instance proof.
 
@@ -32,7 +32,7 @@ The new assertions use the actual handlers, not a string-only lint heuristic. Th
 | npm audit | **0** vulnerabilities reported |
 | WebKit twelfth scenario for this source | **NOT RUN** — authorized Windows WebKit host offline |
 
-Browser regression uses localhost only and intercepts five API routes before they reach GitHub/Redis; zero external browser requests, page errors or detected automated axe violations. This is test hardening only; the source-facing NEXUS UI and runtime API behavior are unchanged by this PR.
+Browser regression uses localhost only and intercepts five API routes before they reach GitHub/Redis; zero external browser requests, page errors or detected automated axe violations. This is test hardening only; the source-facing NEXUSENA UI and runtime API behavior are unchanged by this PR.
 
 ## Unresolved release/security gate
 

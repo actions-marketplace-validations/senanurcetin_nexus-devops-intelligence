@@ -2,7 +2,7 @@
 // MCP stdio transport for cross-provider commit diagnostics. Run only on demand.
 // node scripts/jarvis-commit-checks-mcp.mjs
 import readline from 'node:readline';
-import { createCommitChecksMcpHandler, handleCommitChecksMcpLine } from '../src/lib/nexus-commit-checks-mcp.mjs';
+import { createCommitChecksMcpHandler, handleCommitChecksMcpLine } from '../src/lib/nexusena-commit-checks-mcp.mjs';
 
 const handle = createCommitChecksMcpHandler();
 const lines = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
@@ -13,7 +13,7 @@ lines.on('line', line => {
     if (response) process.stdout.write(JSON.stringify(response) + '\n');
   }).catch(() => {
     // Preserve stdio framing; never print stack traces or secrets to stdout.
-    process.stderr.write('NEXUS DevOps MCP request failed\n');
+    process.stderr.write('NEXUSENA DevOps MCP request failed\n');
   });
 });
 lines.on('close', () => { queue.then(() => { process.exitCode = 0; }); });

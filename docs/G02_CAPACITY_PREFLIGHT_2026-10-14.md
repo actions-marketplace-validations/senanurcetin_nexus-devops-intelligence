@@ -1,7 +1,7 @@
 # G-02 — Free capacity, account visibility and offline release-screen evidence
 
 **Inspection:** 14 October 2026, Europe/Istanbul.  
-**Project:** `senanurcetin/nexus-devops-intelligence`.  
+**Project:** `senanurcetin/nexusena-devops-intelligence`.  
 **Exact tested source SHA:** `31b6306ca0eb7b554e7697be1f025e3a6bf46f50` (before later documentation-only changes).  
 **G-02 outcome: NOT ACCEPTED — actual aggregate Upstash and Vercel usage cannot be read from the available integration.**
 
@@ -27,7 +27,7 @@
 
 **Owner screenshot evidence (14 October):** [R2 actual Usage-tab snapshot](R2_OWNER_USAGE_SNAPSHOT_2026-10-14.md) reports Upstash 118/500K monthly commands, 10 KB/10 GB bandwidth, displayed 0 B/250 MB storage and $0.00 at capture. The older **256 MB** static estimate has been lowered to the account's **250 MB** UI allotment; this does not alter the command/bandwidth caps. Vercel whole-team 30-day transfer and CDN/ISR were also observed, but **Vercel Functions invocations/active CPU/provisioned memory were NOT shown**. The combined G02 gate is therefore **INCOMPLETE** until those exact metrics and a bounded origin request plan are obtained. No plausible substitutes (CDN requests or CDN CPU) should be inserted as Functions usage. No new Preview/Production permission follows from usage screenshots.
 
-**Sources and date-conditional terms:** [Upstash official Redis pricing](https://upstash.com/pricing/redis), [Upstash dashboard usage metrics](https://upstash.com/docs/redis/howto/metrics-and-charts), [Upstash rate limiter command cost examples](https://upstash.com/docs/redis/sdks/ratelimit-ts/costs), [Vercel Hobby resource inclusion](https://vercel.com/docs/plans/hobby), [Vercel Usage dashboard guidance](https://vercel.com/docs/pricing/manage-and-optimize-usage). Limits should be reconfirmed before the owner accepts a release. The **80% threshold is an NEXUS engineering proposal**, not a provider-enforced threshold or a guarantee of continuous free service. Other team bandwidth/compute limits may be relevant outside this conservative screen.
+**Sources and date-conditional terms:** [Upstash official Redis pricing](https://upstash.com/pricing/redis), [Upstash dashboard usage metrics](https://upstash.com/docs/redis/howto/metrics-and-charts), [Upstash rate limiter command cost examples](https://upstash.com/docs/redis/sdks/ratelimit-ts/costs), [Vercel Hobby resource inclusion](https://vercel.com/docs/plans/hobby), [Vercel Usage dashboard guidance](https://vercel.com/docs/pricing/manage-and-optimize-usage). Limits should be reconfirmed before the owner accepts a release. The **80% threshold is an NEXUSENA engineering proposal**, not a provider-enforced threshold or a guarantee of continuous free service. Other team bandwidth/compute limits may be relevant outside this conservative screen.
 
 ## Zero-network decision aid
 
@@ -67,11 +67,11 @@ Disposable Node.js 24 Vercel sandbox downloaded **public GitHub source only**, c
 - JS budget: **six chunks, 432,115 raw / 124,819 gzip bytes**, unchanged product client code.
 - `npm audit --json`: **zero** info/low/moderate/high/critical vulnerabilities at this inspection.
 
-This sandbox was used only for source/build checks; it was not given or used any live Upstash token or URL and **no NEXUS Preview, Production or live Redis HTTP requests were performed**. Sandbox execution is not a substitute for the Vercel Hobby aggregate usage page.
+This sandbox was used only for source/build checks; it was not given or used any live Upstash token or URL and **no NEXUSENA Preview, Production or live Redis HTTP requests were performed**. Sandbox execution is not a substitute for the Vercel Hobby aggregate usage page.
 
 ## Remaining owner-dependent hard gates
 
 1. **G-02 open:** The account owner must supply or otherwise authorize read-only verification of the **actual aggregate** Upstash and Vercel usage figures, checked against the snapshot/date and the planned Preview-only traffic budget. Lack of real account data is an **explicit STOP**, not consent.
 2. **G-03/G-04 open:** Only on separately approved exact-SHA, SSO-protected Preview; do not run live checks first to *discover* quota usage.
-3. **G-06 open:** Independent Vercel-serverless Redis shared-admission proof is still absent; existing local tests are **not** sufficient. See [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+3. **G-06 open:** Independent Vercel-serverless Redis shared-admission proof is still absent; existing local tests are **not** sufficient. See [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 4. **G-05/G-07 open:** Real Safari/mobile/NVDA and explicit *separate* Production owner approval remain required.

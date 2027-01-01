@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { parsePublicRepository } from '@/lib/github-public-actions';
-import { checkVercelPublicRateLimit } from '@/lib/nexus-public-rate-limit';
-import { checkVercelSharedPublicRateLimit } from '@/lib/nexus-shared-rate-limit';
+import { checkVercelPublicRateLimit } from '@/lib/nexusena-public-rate-limit';
+import { checkVercelSharedPublicRateLimit } from '@/lib/nexusena-shared-rate-limit';
 import { loadPublicPulls } from '@/lib/github-public-client';
-import { coordinatePublicQuery, publicRequestKey } from '@/lib/nexus-public-gate';
+import { coordinatePublicQuery, publicRequestKey } from '@/lib/nexusena-public-gate';
 
 export const runtime = 'nodejs';
 
@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
         headers: {
           'Cache-Control': 'no-store',
           'Retry-After': String(sharedLimit.retryAfterSeconds),
-          'X-Nexus-Rate-Limit-Source': 'shared-redis',
+          'X-Nexusena-Rate-Limit-Source': 'shared-redis',
         },
       },
     );
@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       { error: 'Public analysis is temporarily unavailable. Please retry shortly.' },
       { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '5',
-        'X-Nexus-Rate-Limit-Source': 'shared-redis-unavailable' } },
+        'X-Nexusena-Rate-Limit-Source': 'shared-redis-unavailable' } },
     );
   }
 
@@ -64,7 +64,7 @@ export async function GET(request: NextRequest) {
           headers: {
             'Cache-Control': 'no-store',
             'Retry-After': String(localLimit.retryAfterSeconds),
-            'X-Nexus-Rate-Limit-Source': 'local-fallback',
+            'X-Nexusena-Rate-Limit-Source': 'local-fallback',
           },
         },
       );
@@ -76,9 +76,9 @@ export async function GET(request: NextRequest) {
     status: result.status,
     headers: {
       'Cache-Control': result.status === 200 ? 'public, max-age=60, stale-while-revalidate=120' : 'no-store',
-      'X-Nexus-Rate-Limit-Mode': sharedLimit.kind === 'allowed' ? 'shared-redis'
+      'X-Nexusena-Rate-Limit-Mode': sharedLimit.kind === 'allowed' ? 'shared-redis'
         : process.env.VERCEL === '1' ? 'local-fallback' : 'inactive',
-      ...(result.status === 429 ? { 'X-Nexus-Rate-Limit-Source': 'github-upstream' } : {}),
+      ...(result.status === 429 ? { 'X-Nexusena-Rate-Limit-Source': 'github-upstream' } : {}),
       ...(result.status === 429 && result.retryAfterSeconds !== undefined
         ? { 'Retry-After': String(result.retryAfterSeconds) } : {}),
     },

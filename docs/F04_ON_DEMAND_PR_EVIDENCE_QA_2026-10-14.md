@@ -6,7 +6,7 @@
 
 GitHub's [REST rate limit documentation](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) states anonymous public requests are primarily limited to **60 per hour per originating IP**, with additional secondary/abuse limits. [Public check runs](https://docs.github.com/en/rest/checks/runs) and [PR review events](https://docs.github.com/en/rest/pulls/reviews) are available without an authenticated token. This is **not** account-level access and not permission to query private repositories.
 
-| Operation | NEXUS origin requests | Shared Redis admission (if configured) | Anonymous GitHub REST GETs, worst case without upstream cache |
+| Operation | NEXUSENA origin requests | Shared Redis admission (if configured) | Anonymous GitHub REST GETs, worst case without upstream cache |
 | --- | ---: | ---: | ---: |
 | Fresh ordinary repository analysis (unchanged Q-05 contract) | **2** | **2** | **at most 7** |
 | Render dashboard, filters, share link or CSV/JSON export | **0 additional** | **0 additional** | **0 additional** |
@@ -47,4 +47,4 @@ The new GitHub REST calls were **never sent to live GitHub** in the F-04 tests. 
 
 ## Release and acceptance limits
 
-No GitHub Actions/CircleCI, Git auto-deploy, paid service, SSO or WAF changes, Upstash secret reads, shared Redis load test, actual protected Preview API calls or Production deployment. The last verified protected Preview **`dpl_Beyxk5vGuDcvx5XDD4gVdsbUX9tg`** continues serving older source **`599ced7`**; Production remains **`74cd0e3`**. F-01–F-04 are **code only** until a new immutable SHA is reviewed and manually deployed with owner approval. Signed-in real Preview visual acceptance (R-04), human Safari/NVDA/VoiceOver/device checks (R-05), shared Free Redis account headroom (R-02) and live independent Vercel Redis instance issue [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) remain unresolved.
+No GitHub Actions/CircleCI, Git auto-deploy, paid service, SSO or WAF changes, Upstash secret reads, shared Redis load test, actual protected Preview API calls or Production deployment. The last verified protected Preview **`dpl_Beyxk5vGuDcvx5XDD4gVdsbUX9tg`** continues serving older source **`599ced7`**; Production remains **`74cd0e3`**. F-01–F-04 are **code only** until a new immutable SHA is reviewed and manually deployed with owner approval. Signed-in real Preview visual acceptance (R-04), human Safari/NVDA/VoiceOver/device checks (R-05), shared Free Redis account headroom (R-02) and live independent Vercel Redis instance issue [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) remain unresolved.

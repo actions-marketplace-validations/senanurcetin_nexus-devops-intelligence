@@ -1,7 +1,7 @@
 # G06 — Preview Redis test must never claim independent-instance PASS from same-client requests
 
 **Inspection date:** 14 October 2026 (Europe/Istanbul).  
-**Repository:** `senanurcetin/nexus-devops-intelligence`.  
+**Repository:** `senanurcetin/nexusena-devops-intelligence`.  
 **Exact executable source QA SHA:** `cc4e97de83a807cdb2a016509de7bff215bbdcce`.  
 **Status:** G06 **test-harness security defect DONE_OFFLINE**; G06 independent **real Vercel function instances still OPEN**.
 
@@ -12,7 +12,7 @@ Prior `scripts/verify-protected-redis-preview.mjs` could:
 2. Begin **21** real Actions/PR API reads with only `--confirm-21-request-test`, despite the owner's earlier explicit exclusion of live Redis stress and despite shared Free resource limits.
 3. Return `{state:'passed', crossInstanceVerified:false}` after 20 same-client `200` responses followed by one Redis-attributed `429`. Such a sequence may establish a Redis-origin admission decision for **one requesting client**, but **cannot** establish that two independently identified Vercel serverless instances enforce one shared budget.
 
-These were **test harness permission and evidence integrity defects**, not a claim that the real Redis limiter has failed in Production. The script's old `passed` output could be mistakenly read as closing [P0 Issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
+These were **test harness permission and evidence integrity defects**, not a claim that the real Redis limiter has failed in Production. The script's old `passed` output could be mistakenly read as closing [P0 Issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
 
 ## Repair
 
@@ -23,10 +23,10 @@ Calling the exported `probeProtectedRedisPreview` function without **`authorized
 For the CLI, the only valid opt-in single preflight form is:
 
 ```sh
-node scripts/verify-protected-redis-preview.mjs --preview-url https://<EXACT-NEXUS-PREVIEW-URL>/ --confirm-1-request
+node scripts/verify-protected-redis-preview.mjs --preview-url https://<EXACT-NEXUSENA-PREVIEW-URL>/ --confirm-1-request
 ```
 
-For the *separately explicitly owner-authorized* full same-client diagnostic the CLI requires **both** `--confirm-21-request-test` and `--approve-free-tier-21-origin-reads`, along with an allowed Preview URL. Those switches do **not** substitute for owner authorization; without the user's consent, DO NOT invoke them. Unexpected options, no confirmation, 21 without the separate Free-budget switch, mixed 1/21 flags, or 1 together with the 21 budget switch produce `blocked/0 requests`. The script always validates a very narrow NEXUS team generated Preview HTTPS hostname first, disallows production aliases, usernames, query fragments and redirects, and never prints the Preview protection bypass token. There is no automatic cron, CI, retry or deployment.
+For the *separately explicitly owner-authorized* full same-client diagnostic the CLI requires **both** `--confirm-21-request-test` and `--approve-free-tier-21-origin-reads`, along with an allowed Preview URL. Those switches do **not** substitute for owner authorization; without the user's consent, DO NOT invoke them. Unexpected options, no confirmation, 21 without the separate Free-budget switch, mixed 1/21 flags, or 1 together with the 21 budget switch produce `blocked/0 requests`. The script always validates a very narrow NEXUSENA team generated Preview HTTPS hostname first, disallows production aliases, usernames, query fragments and redirects, and never prints the Preview protection bypass token. There is no automatic cron, CI, retry or deployment.
 
 **Existing preflight with 1 explicitly authorized request** may produce `state:'ready'` but includes `crossInstanceVerified:false` and `releaseAuthorized:false`. A 20/21 same-client Redis attribution now produces **`state:'partial'`** and **`reason:'redis-attributed-429-same-client-only'`**; CLI exits with code **2**, not the former misleading successful status. **This script has NO code path producing G06 PASS**. Neither an edge CDN MISS/BYPASS header nor Redis mode/header proves two independent instances.
 
@@ -34,7 +34,7 @@ For the *separately explicitly owner-authorized* full same-client diagnostic the
 
 ## Checked source regression
 
-Disposable isolated Node24 Linux Vercel Sandbox with exact source SHA `cc4e97de83a807cdb2a016509de7bff215bbdcce`. No valid external GitHub/Upstash source requests or live NEXUS Preview/Production probes were performed.
+Disposable isolated Node24 Linux Vercel Sandbox with exact source SHA `cc4e97de83a807cdb2a016509de7bff215bbdcce`. No valid external GitHub/Upstash source requests or live NEXUSENA Preview/Production probes were performed.
 
 | QA | Actual |
 | --- | --- |
@@ -49,13 +49,13 @@ Disposable isolated Node24 Linux Vercel Sandbox with exact source SHA `cc4e97de8
 | Playwright Chromium fixture `test:browser:manual` | **11/11 PASS** |
 | Playwright Firefox fixture `test:browser:manual` | **11/11 PASS** |
 
-Three new Node unit tests exercise default **zero network**, mismatched/missing owner origin allowance, correctly attributed 21st `429` **never G06 PASS**, and fail-closed CLI flag parsing including unrecognized arguments/secret non-disclosure. Existing mocked response tests were updated to declare exact authorized request budgets and assert **`partial`**, not `passed`. The explicit real-source QA call with the **currently deployed NEXUS Preview URL but NO consent flag** returned:
+Three new Node unit tests exercise default **zero network**, mismatched/missing owner origin allowance, correctly attributed 21st `429` **never G06 PASS**, and fail-closed CLI flag parsing including unrecognized arguments/secret non-disclosure. Existing mocked response tests were updated to declare exact authorized request budgets and assert **`partial`**, not `passed`. The explicit real-source QA call with the **currently deployed NEXUSENA Preview URL but NO consent flag** returned:
 
 ```json
 {"state":"blocked","reason":"explicit-origin-request-authorization-required","requests":0,"crossInstanceVerified":false,"releaseAuthorized":false}
 ```
 
-Exit code was **2**. The test failed closed **before network**, thus consumed **zero** NEXUS Preview, GitHub or Upstash quota.
+Exit code was **2**. The test failed closed **before network**, thus consumed **zero** NEXUSENA Preview, GitHub or Upstash quota.
 
 Browser fixture runs intercept all public APIs before any real Vercel/Redis access, show zero blocked external origins, zero unexpected page JS errors and zero detected A/AA axe violations. This commit does not alter app runtime API, rate limiter, UI, headers, auth, existing deployment or Production alias.
 

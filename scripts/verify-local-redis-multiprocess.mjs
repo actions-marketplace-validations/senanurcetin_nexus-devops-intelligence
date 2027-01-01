@@ -19,8 +19,8 @@ import { dirname, resolve } from 'node:path';
 const cli = promisify(execFile);
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = fileURLToPath(import.meta.url);
-const REDIS_BINARY = process.env.NEXUS_LOCAL_REDIS_BINARY || 'redis6-server';
-const REDIS_CLI = process.env.NEXUS_LOCAL_REDIS_CLI || 'redis6-cli';
+const REDIS_BINARY = process.env.NEXUSENA_LOCAL_REDIS_BINARY || 'redis6-server';
+const REDIS_CLI = process.env.NEXUSENA_LOCAL_REDIS_CLI || 'redis6-cli';
 const FIXTURE_TOKEN = 'strictly-local-fixture-not-an-upstash-secret';
 const FIXTURE_URL = 'https://nexus-test-only.upstash.io';
 const LOOPBACK = '127.0.0.1';
@@ -64,7 +64,7 @@ async function redisEval(port, command) {
   assert.equal(verb, 'EVAL');
   assert.equal(numkeys, 1);
   assert.equal(seconds, 60);
-  assert.match(key, /^nexus:public-github:ip:[a-f0-9]{64}$/);
+  assert.match(key, /^nexusena:public-github:ip:[a-f0-9]{64}$/);
   const { stdout } = await cli(REDIS_CLI, [
     '--raw', '-h', LOOPBACK, '-p', String(port), 'EVAL',
     script, '1', key, String(seconds),
@@ -111,7 +111,7 @@ async function workerMain() {
   const { GET: actionsGET } = await import('../src/app/api/public-actions/route.ts');
   const { GET: prsGET } = await import('../src/app/api/public-prs/route.ts');
 
-  const port = Number(process.env.NEXUS_LOCAL_BRIDGE_PORT);
+  const port = Number(process.env.NEXUSENA_LOCAL_BRIDGE_PORT);
   if (!Number.isSafeInteger(port) || port < 1) throw new Error('Local bridge is not configured');
   globalThis.fetch = async (input, options) => {
     const target = String(input);
@@ -130,8 +130,8 @@ async function workerMain() {
   };
   // Capture the *real* global fetch before replacing it with the strict mapper.
   async function fetchLocal(url, options) { return originalFetch(url, options); }
-  const originalFetch = globalThis.__nexusOriginalFetch;
-  delete globalThis.__nexusOriginalFetch;
+  const originalFetch = globalThis.__nexusenaOriginalFetch;
+  delete globalThis.__nexusenaOriginalFetch;
 
   process.on('message', async job => {
     const { id, route, ip } = job;
@@ -144,8 +144,8 @@ async function workerMain() {
       const reply = await target(request);
       process.send({
         id, pid: process.pid, status: reply.status,
-        mode: reply.headers.get('x-nexus-rate-limit-mode'),
-        source: reply.headers.get('x-nexus-rate-limit-source'),
+        mode: reply.headers.get('x-nexusena-rate-limit-mode'),
+        source: reply.headers.get('x-nexusena-rate-limit-source'),
         wait: reply.headers.get('retry-after'),
         noStore: reply.headers.get('cache-control')?.includes('no-store') ?? false,
       });
@@ -165,7 +165,7 @@ async function startWorker(bridgePort) {
       VERCEL: '1',
       UPSTASH_REDIS_REST_URL: FIXTURE_URL,
       UPSTASH_REDIS_REST_TOKEN: FIXTURE_TOKEN,
-      NEXUS_LOCAL_BRIDGE_PORT: String(bridgePort),
+      NEXUSENA_LOCAL_BRIDGE_PORT: String(bridgePort),
     },
     stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
   });
@@ -237,7 +237,7 @@ async function integrationMain() {
     // Exactly two opaque buckets: one for the 21-count IP, one for a separate IP.
     const { stdout } = await cli(REDIS_CLI, [
       '--raw', '-h', LOOPBACK, '-p', String(redisPort),
-      'KEYS', 'nexus:public-github:ip:*',
+      'KEYS', 'nexusena:public-github:ip:*',
     ], { timeout: 1200 });
     const keys = stdout.trim().split(/\r?\n/).filter(Boolean);
     assert.equal(keys.length, 2);
@@ -266,7 +266,7 @@ async function integrationMain() {
 
 if (process.argv.includes('--worker')) {
   // Capture native fetch before installing the fixture-only mapper.
-  globalThis.__nexusOriginalFetch = globalThis.fetch;
+  globalThis.__nexusenaOriginalFetch = globalThis.fetch;
   await workerMain();
 } else {
   await integrationMain().catch(err => {

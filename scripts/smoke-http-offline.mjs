@@ -14,7 +14,7 @@
  */
 import assert from 'node:assert/strict';
 
-const base = new URL(process.env.NEXUS_BASE_URL || 'http://127.0.0.1:3000/');
+const base = new URL(process.env.NEXUSENA_BASE_URL || 'http://127.0.0.1:3000/');
 if (
   base.protocol !== 'http:' ||
   !['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname) ||
@@ -39,7 +39,7 @@ async function check(path, status, type) {
     const parsed = JSON.parse(body);
     assert.equal(typeof parsed.error, 'string', path + ': safe error payload');
   } else {
-    assert.match(body, /NEXUS/, path + ': rendered title');
+    assert.match(body, /NEXUSENA/, path + ': rendered title');
     assert.equal(response.headers.get('x-frame-options'), 'DENY', path + ': anti-framing');
     assert.match(response.headers.get('content-security-policy') || '', /frame-ancestors 'none'/, path + ': CSP');
   }

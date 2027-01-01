@@ -1,12 +1,12 @@
 # G04 — Stale Safari clipboard evidence after repository switch
 
-**Date:** 2026-10-15 · **Repository:** senanurcetin/nexus-devops-intelligence only.
+**Date:** 2026-10-15 · **Repository:** senanurcetin/nexusena-devops-intelligence only.
 **Verified executable SHA:** `0de5188030e234f90dcba9a6d19500c649931b7a`.
 **Status:** SOURCE/OFFLINE QA PASS; real authenticated G04 acceptance remains OPEN.
 
 ## Defect and change
 
-The NEXUS page aborted old API fetches after selecting a different public GitHub repository, but three async clipboard handlers (copyDiagnostics, copyRepositoryLink, copyEvidenceLink) previously set copied/fallback UI state unconditionally after awaiting the browser's writeText promise. Safari clipboard permission or a slow browser may defer resolution until after repository A has been replaced by B. The result can be a misleading success notice or an old diagnostic fallback textbox under the new source selection. This is a user-evidence consistency issue, not proof of an actual Redis or privacy breach.
+The NEXUSENA page aborted old API fetches after selecting a different public GitHub repository, but three async clipboard handlers (copyDiagnostics, copyRepositoryLink, copyEvidenceLink) previously set copied/fallback UI state unconditionally after awaiting the browser's writeText promise. Safari clipboard permission or a slow browser may defer resolution until after repository A has been replaced by B. The result can be a misleading success notice or an old diagnostic fallback textbox under the new source selection. This is a user-evidence consistency issue, not proof of an actual Redis or privacy breach.
 
 The source now increments a lightweight copyEvidenceGeneration counter on each panel refresh and invalid repository clearing. Every clipboard handler captures both the counter and selected repository before awaiting; both success and rejection update the UI only if both still match. It does not change the clipboard's already-written bytes, public API routes, origin quota, GitHub requests or security headers. No dependency, local storage, analytics or paid service added.
 

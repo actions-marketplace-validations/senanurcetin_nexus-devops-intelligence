@@ -1,12 +1,12 @@
 # F03 — Canonicalize loaded repository share URLs
 
-**Date:** 2026-10-15 · **Repository:** `senanurcetin/nexus-devops-intelligence` only.
+**Date:** 2026-10-15 · **Repository:** `senanurcetin/nexusena-devops-intelligence` only.
 **Executable source SHA tested:** `4c41eb7c2ab601916fe7707fce510012ed0f3a5a`.
 **Outcome:** SOURCE/OFFLINE PASS; protected Preview G04 and real G05/G06 release acceptance remain OPEN.
 
 ## Real source-level issue
 
-F03 created clean share links (`?repo=owner%2Frepo`) when copied or manually submitted, but on initial hydration and Back/Forward the existing `readRepositoryLink` deliberately accepted extra URL query parameters. Opening `/?repo=owner%2Frepo&api_token=PRIVATE#fragment` selected the correct public repo **while leaving unrelated parameters in the current address/history entry**. Invalid shared links could also retain untrusted query fields. Such fields are unnecessary for the NEXUS public-repo-only UI and retaining credential-shaped text is a privacy/copying risk. This does **not** establish credential exfiltration or indicate that previously served URLs/remote server logs can be retroactively scrubbed.
+F03 created clean share links (`?repo=owner%2Frepo`) when copied or manually submitted, but on initial hydration and Back/Forward the existing `readRepositoryLink` deliberately accepted extra URL query parameters. Opening `/?repo=owner%2Frepo&api_token=PRIVATE#fragment` selected the correct public repo **while leaving unrelated parameters in the current address/history entry**. Invalid shared links could also retain untrusted query fields. Such fields are unnecessary for the NEXUSENA public-repo-only UI and retaining credential-shaped text is a privacy/copying risk. This does **not** establish credential exfiltration or indicate that previously served URLs/remote server logs can be retroactively scrubbed.
 
 ## Implemented safely
 

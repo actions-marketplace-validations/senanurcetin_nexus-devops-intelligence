@@ -1,30 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  safeNexusPreviewOrigin,
+  safeNexusenaPreviewOrigin,
   probeProtectedRedisPreview,
 } from '../scripts/verify-protected-redis-preview.mjs';
 
 const preview = 'https://nexus-devops-intelligence-pr-42-senanurs-projects-102fb36c.vercel.app/';
 const headers = {
-  'x-nexus-rate-limit-mode': 'shared-redis',
+  'x-nexusena-rate-limit-mode': 'shared-redis',
   'x-vercel-cache': 'MISS',
 };
 const ok = () => new Response('{}', { status: 200, headers });
 const denied = (source = 'shared-redis') => new Response('{}', {
   status: 429,
   headers: {
-    'x-nexus-rate-limit-source': source,
+    'x-nexusena-rate-limit-source': source,
     'retry-after': '31',
     'cache-control': 'no-store',
     'x-vercel-cache': 'MISS',
   },
 });
 
-test('probe only targets the actual NEXUS team preview namespace, never production', () => {
-  assert.equal(safeNexusPreviewOrigin(preview), preview.slice(0, -1));
+test('probe only targets the actual NEXUSENA team preview namespace, never production', () => {
+  assert.equal(safeNexusenaPreviewOrigin(preview), preview.slice(0, -1));
   for (const untrusted of [
     'https://nexus-devops-intelligence.vercel.app/',
+    'https://nexusena-devops-intelligence.vercel.app/',
     'https://nexus-devops-intelligence-senanurs-projects-102fb36c.vercel.app/',
     'https://nexus-devops-intelligence-git-main-senanurs-projects-102fb36c.vercel.app/',
     'https://nexus-devops-intelligence-git-main-extra-senanurs-projects-102fb36c.vercel.app/',
@@ -37,9 +38,9 @@ test('probe only targets the actual NEXUS team preview namespace, never producti
     'https://nexus-devops-intelligence-pr-42-senanurs-projects-102fb36c.vercel.app/other',
     'https://nexus-devops-intelligence-pr-42-senanurs-projects-102fb36c.vercel.app/?next=prod',
     'https://nexus-devops-intelligence-pr-42-senanurs-projects-102fb36c.vercel.app/#foo',
-    'https://github.com/senanurcetin/nexus-devops-intelligence',
+    'https://github.com/senanurcetin/nexusena-devops-intelligence',
   ]) {
-    assert.equal(safeNexusPreviewOrigin(untrusted), null, untrusted);
+    assert.equal(safeNexusenaPreviewOrigin(untrusted), null, untrusted);
   }
 });
 
@@ -59,7 +60,7 @@ test('without explicit bounded authorization the probe sends exactly one no-stor
   assert.equal(seen.length, 1);
   assert.equal(new URL(seen[0].url).pathname, '/api/public-actions');
   assert.equal(new URL(seen[0].url).searchParams.get('repository'),
-    'senanurcetin/nexus-devops-intelligence');
+    'senanurcetin/nexusena-devops-intelligence');
   assert.deepEqual([...new URL(seen[0].url).searchParams.keys()], ['repository'],
     'Preview probe must only use the single API-permitted query parameter');
   assert.equal(seen[0].options.headers['Cache-Control'], 'no-cache, no-store, max-age=0');
@@ -92,7 +93,7 @@ test('21st request shared across both routes proves Redis-origin 429 but not ins
   assert.equal(calls, 21);
   assert.equal(routes.filter(path => path === '/api/public-actions').length, 11);
   assert.equal(routes.filter(path => path === '/api/public-prs').length, 10);
-  // A request that carries an unrecognized _nexus_rate_check query is
+  // A request that carries an unrecognized _nexusena_rate_check query is
   // rejected with HTTP 400 by the modern public API before Redis, making
   // the former test appear broken regardless of actual shared quota.
   assert.equal(calls, 21);
@@ -176,7 +177,7 @@ test('origin evidence never passes when CDN state is stale, revalidated, absent 
         return new Response('{}', {
           status: calls === 21 ? 429 : 200,
           headers: {
-            'x-nexus-rate-limit-mode': 'shared-redis',
+            'x-nexusena-rate-limit-mode': 'shared-redis',
             ...(cacheState ? {'x-vercel-cache':cacheState} : {}),
           },
         });
@@ -197,12 +198,12 @@ test('CDN BYPASS is an eligible status but is never cross-instance proof', async
       calls++;
       return calls === 21
         ? new Response('{}',{status:429,headers:{
-            'x-nexus-rate-limit-source':'shared-redis',
+            'x-nexusena-rate-limit-source':'shared-redis',
             'x-vercel-cache':'BYPASS',
             'cache-control':'no-store','retry-after':'10',
           }})
         : new Response('{}',{status:200,headers:{
-            'x-nexus-rate-limit-mode':'shared-redis','x-vercel-cache':'BYPASS',
+            'x-nexusena-rate-limit-mode':'shared-redis','x-vercel-cache':'BYPASS',
           }});
     },
   });
@@ -233,10 +234,10 @@ test('unavailable and malformed 429 fail instead of claiming pass', async () => 
   assert.doesNotMatch(JSON.stringify(unauthorized), /private token/);
   for (const [name, response] of [
     ['invalid-retry',new Response('', {status: 429, headers:{
-      'x-nexus-rate-limit-source':'shared-redis', 'retry-after':'999',
+      'x-nexusena-rate-limit-source':'shared-redis', 'retry-after':'999',
       'cache-control':'no-store','x-vercel-cache':'MISS'}})],
     ['missing-no-store',new Response('', {status: 429, headers:{
-      'x-nexus-rate-limit-source':'shared-redis', 'retry-after':'30',
+      'x-nexusena-rate-limit-source':'shared-redis', 'retry-after':'30',
       'x-vercel-cache':'MISS'}})],
   ]) {
     const result = await probeProtectedRedisPreview({
@@ -257,8 +258,8 @@ test('both public routes in the bounded diagnostic use only one accepted reposit
       urls.push(target);
       assert.equal(target.origin, new URL(preview).origin);
       assert.deepEqual([...target.searchParams.keys()], ['repository']);
-      assert.equal(target.searchParams.get('repository'), 'senanurcetin/nexus-devops-intelligence');
-      assert.equal(target.searchParams.has('_nexus_rate_check'), false);
+      assert.equal(target.searchParams.get('repository'), 'senanurcetin/nexusena-devops-intelligence');
+      assert.equal(target.searchParams.has('_nexusena_rate_check'), false);
       assert.equal(init.headers['Cache-Control'], 'no-cache, no-store, max-age=0');
       assert.equal(init.headers.Pragma, 'no-cache');
       return urls.length === 21 ? denied() : ok();
@@ -321,7 +322,7 @@ test('CLI defaults and incomplete or unsupported 21-request flags never initiate
     ['--preview-url',origin,'--confirm-21-request-test','--unrecognized-unsafe-option'],
   ]) {
     const p=spawnSync(process.execPath,[file,...args],{
-      env:{...process.env,NEXUS_PREVIEW_PROTECTION_BYPASS:redacted},
+      env:{...process.env,NEXUSENA_PREVIEW_PROTECTION_BYPASS:redacted},
       timeout:9000,encoding:'utf8',
     });
     assert.equal(p.status,2,JSON.stringify(args));

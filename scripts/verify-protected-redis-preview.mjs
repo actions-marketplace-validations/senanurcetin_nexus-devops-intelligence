@@ -2,17 +2,17 @@ import { pathToFileURL } from 'node:url';
 
 const PROJECT = 'nexus-devops-intelligence';
 const TEAM_SUFFIX = '-senanurs-projects-102fb36c.vercel.app';
-const TEST_REPOSITORY = 'senanurcetin/nexus-devops-intelligence';
+const TEST_REPOSITORY = 'senanurcetin/nexusena-devops-intelligence';
 const LIMIT = 20;
 const MAX_DURATION_MS = 55_000;
 
 /**
  * Restrict preview probes (and any protection-bypass header) to deployments
- * under the actual NEXUS project + Vercel team namespace. A matching prefix
+ * under the actual NEXUSENA project + Vercel team namespace. A matching prefix
  * under an arbitrary attacker-owned vercel.app host must not receive a token.
  * Production aliases and the main-branch alias are explicitly excluded.
  */
-export function safeNexusPreviewOrigin(input) {
+export function safeNexusenaPreviewOrigin(input) {
   try {
     const u = new URL(input);
     const hostname = u.hostname.toLowerCase();
@@ -56,7 +56,7 @@ export async function probeProtectedRedisPreview({
   authorizedRequests = 0,
   now = () => Date.now(),
 }) {
-  const origin = safeNexusPreviewOrigin(url);
+  const origin = safeNexusenaPreviewOrigin(url);
   if (!origin) return { state: 'blocked', reason: 'not-an-allowed-protected-preview', requests: 0,
     crossInstanceVerified: false, releaseAuthorized: false };
   // Authorization must agree with the requested test mode. No network,
@@ -111,7 +111,7 @@ export async function probeProtectedRedisPreview({
       };
     }
     if (response.status === 429) {
-      const originSource = response.headers.get('x-nexus-rate-limit-source');
+      const originSource = response.headers.get('x-nexusena-rate-limit-source');
       const correctHeaders = originSource === 'shared-redis' &&
         response.headers.get('cache-control')?.includes('no-store') &&
         validRetryAfter(response.headers.get('retry-after'));
@@ -126,7 +126,7 @@ export async function probeProtectedRedisPreview({
     if (response.status !== 200) {
       return { state: 'blocked', reason: 'unexpected-api-status', requests: index };
     }
-    if (response.headers.get('x-nexus-rate-limit-mode') !== 'shared-redis') {
+    if (response.headers.get('x-nexusena-rate-limit-mode') !== 'shared-redis') {
       return { state: 'blocked', reason: 'redis-not-active-or-old-deployment', requests: index };
     }
     allowed++;
@@ -165,7 +165,7 @@ if (invoked) {
     : 0;
   const result = await probeProtectedRedisPreview({
     url: valueIndex >= 0 ? args[valueIndex] : '',
-    bypassToken: process.env.NEXUS_PREVIEW_PROTECTION_BYPASS || '',
+    bypassToken: process.env.NEXUSENA_PREVIEW_PROTECTION_BYPASS || '',
     confirm21,
     authorizedRequests,
   });

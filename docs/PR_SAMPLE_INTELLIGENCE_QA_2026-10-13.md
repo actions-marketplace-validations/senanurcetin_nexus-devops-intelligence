@@ -2,7 +2,7 @@
 
 ## Scope and correctness
 
-The NEXUS dashboard renders an **evidence-only open PR sample landscape** based exclusively on the existing validated `/api/public-prs` JSON. It does not infer a full repository risk score, CI success, merge approval or human review status.
+The NEXUSENA dashboard renders an **evidence-only open PR sample landscape** based exclusively on the existing validated `/api/public-prs` JSON. It does not infer a full repository risk score, CI success, merge approval or human review status.
 
 - **Maximum sample size: 5 recently listed open PRs**. The `more_open_prs` signal is displayed; visual percentages use only `inspected_prs > 0`, never a full-repository denominator.
 - Five mutually exclusive source-derived statuses: **reported conflicts** (`conflict`), **restrictions/checks** (`blocked`, `behind`, `unstable`), **unverified** (`unknown`), **clean reported by GitHub** (`clear`), and **draft** (`draft`). Unknown and draft do not become confirmed blockers; clean is **not** approval.
@@ -31,5 +31,5 @@ The browser intercepts used deterministic **test fixtures** (1 conflict, 1 block
 ## Restrictions and remaining gates
 
 - **No hosted CI** (no GitHub Actions/CircleCI), no new dependencies, no paid services, no Upstash quota/load probe, no Vercel Preview or Production deployment.
-- The shared Redis Free database is **not** live-load-tested at the owner's request. Issue [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) remains open; local two-process real-Redis testing and a single live Preview Redis-mode preflight are not proof of independent Vercel serverless instance enforcement.
-- Human screen-reader, real-device and editorial visual acceptance remain open in issue [#5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5). A PR merge will not deploy the changes because Git deployment is disabled.
+- The shared Redis Free database is **not** live-load-tested at the owner's request. Issue [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) remains open; local two-process real-Redis testing and a single live Preview Redis-mode preflight are not proof of independent Vercel serverless instance enforcement.
+- Human screen-reader, real-device and editorial visual acceptance remain open in issue [#5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5). A PR merge will not deploy the changes because Git deployment is disabled.

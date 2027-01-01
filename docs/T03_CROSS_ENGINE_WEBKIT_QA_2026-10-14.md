@@ -1,7 +1,7 @@
 # T-03 — Cross-engine browser regression and WebKit host assessment
 
 **Date:** 14 October 2026 (Europe/Istanbul)  
-**Repository:** `senanurcetin/nexus-devops-intelligence`  
+**Repository:** `senanurcetin/nexusena-devops-intelligence`  
 **Exact executable source SHA:** `d67d2b839c0ffa6ccbdf65a1521a1ba7035dc6cc`. Following documentation changes are not application/runner changes.  
 **Result:** **Firefox + Chromium source-local regression verified; WebKit/Safari NOT verified.**
 
@@ -29,7 +29,7 @@ Execution used a **disposable Node.js 24 Vercel Sandbox running Amazon Linux 202
 | Independent repeat, Firefox | **11 / 11 PASS** again |
 | `NEXUS_BROWSER_ENGINE=webkit npm run test:browser:manual` | **NOT RUN — browser launch blocked (exit 1)**; missing host libraries described below |
 
-For each successful Chromium and Firefox scenario: zero unexpected JS page errors, zero whole-document overflow, zero axe-core WCAG 2.0/2.1 A/AA violations **as detected automatically**, and zero unexpected external browser requests. All five NEXUS API routes were intercepted with local source-verified fixture data. **No real GitHub or Upstash commands were intentionally issued.**
+For each successful Chromium and Firefox scenario: zero unexpected JS page errors, zero whole-document overflow, zero axe-core WCAG 2.0/2.1 A/AA violations **as detected automatically**, and zero unexpected external browser requests. All five NEXUSENA API routes were intercepted with local source-verified fixture data. **No real GitHub or Upstash commands were intentionally issued.**
 
 ### WebKit hard blocker (do NOT mark Safari as accepted)
 

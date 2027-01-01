@@ -1,7 +1,7 @@
 # G04 / R11 — Zero-new-request source receipts and local performance QA
 
 **Date:** 14 October 2026 (Europe/Istanbul).  
-**Project:** `senanurcetin/nexus-devops-intelligence`.  
+**Project:** `senanurcetin/nexusena-devops-intelligence`.  
 **Exact application/source SHA last tested:** `8bb2e7c2fc664d051f4d34d0c02b8ee4cc7494c3`.  
 **Status:** **DONE_OFFLINE for safe response diagnostics and reproducible lab metrics**. Protected SSO Preview deployment **NOT UPDATED** by this PR; G04 live end-to-end acceptance, G05 real Safari/AT, G06 cross-instance Redis and G07 Production remain **OPEN**.
 
@@ -16,7 +16,7 @@ The browser adapter now attaches a **strictly allowlisted, optional receipt** to
 - Public existing rate-limit-mode header, **only** `shared-redis`, `local-fallback`, `inactive`; otherwise **`not reported`**.
 - Public existing limit-source header, **only** `shared-redis`, `shared-redis-unavailable`, `local-fallback`, `github-upstream`; otherwise **`not reported`**.
 
-A native, keyboard-accessible **“Request diagnostics · no new requests”** disclosure in the NEXUS source-coverage panel displays two source-specific HTTP summaries and explicitly explains that CDN `MISS` / `BYPASS` and `shared-redis` **do not prove independent instances or SSO**. This UI uses existing client state; expanding/collapsing sends **ZERO** additional GETs. It never stores or displays IP, URL, raw headers, user cookies, credentials, `Authorization`, `Set-Cookie`, HTML error body or server stack.
+A native, keyboard-accessible **“Request diagnostics · no new requests”** disclosure in the NEXUSENA source-coverage panel displays two source-specific HTTP summaries and explicitly explains that CDN `MISS` / `BYPASS` and `shared-redis` **do not prove independent instances or SSO**. This UI uses existing client state; expanding/collapsing sends **ZERO** additional GETs. It never stores or displays IP, URL, raw headers, user cookies, credentials, `Authorization`, `Set-Cookie`, HTML error body or server stack.
 
 Any aborted or network-failed panel has **no false HTTP receipt**. Repository switching resets previous receipts together with the panels and aborts stale in-flight requests. Non-JSON WAF 429 and Redis-unavailable 503 safely preserve the public status and allowlisted source tags while hiding private error bodies. If a CDN header is unknown or not visible, UI explicitly says `not reported`.
 

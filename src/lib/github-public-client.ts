@@ -1,6 +1,6 @@
 import { parsePublicRepository, summarizePublicActions, type PublicActionsSummary } from './github-public-actions.ts';
-import { summarizePublicPullRequests, type PublicPullSummary } from './nexus-public-prs.ts';
-import { safeRetryAfterSeconds } from './nexus-retry-after.ts';
+import { summarizePublicPullRequests, type PublicPullSummary } from './nexusena-public-prs.ts';
+import { safeRetryAfterSeconds } from './nexusena-retry-after.ts';
 
 /** GitHub REST read-only adapter: testable without Next.js or a real network. */
 export type GitHubFetcher = (
@@ -14,7 +14,7 @@ export type ApiResult<T> = { status: number; body: T | ApiError; retryAfterSecon
 const requestHeaders = {
   Accept: 'application/vnd.github+json',
   'X-GitHub-Api-Version': '2022-11-28',
-  'User-Agent': 'nexus-devops-intelligence-public-preview',
+  'User-Agent': 'nexusena-devops-intelligence-public-preview',
 };
 
 const fail = (status: number, error: string): ApiResult<never> => ({ status, body: { error } });

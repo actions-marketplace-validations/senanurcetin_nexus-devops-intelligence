@@ -4,11 +4,11 @@
 
 ## Motivation and API budget
 
-NEXUS already shows up to ten sampled public GitHub Actions runs and permits on-demand check/review detail for a sampled PR (F-04 phase 1). The previous Actions entries exposed only the GitHub run conclusion and original link, not the job or step statuses that help a human narrow an investigation.
+NEXUSENA already shows up to ten sampled public GitHub Actions runs and permits on-demand check/review detail for a sampled PR (F-04 phase 1). The previous Actions entries exposed only the GitHub run conclusion and original link, not the job or step statuses that help a human narrow an investigation.
 
 The official GitHub REST [workflow-run detail](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run) and [list jobs for a workflow run attempt](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run-attempt) endpoints work for public repositories without authentication. The **anonymous per-IP 60-requests-per-hour GitHub primary rate limit** and secondary limits still apply; do **not** automatically query all ten sampled runs or download raw logs.
 
-| Action | Additional NEXUS origin GETs | Shared Redis admissions on a configured Vercel origin | Additional GitHub upstream GETs, uncached worst case |
+| Action | Additional NEXUSENA origin GETs | Shared Redis admissions on a configured Vercel origin | Additional GitHub upstream GETs, uncached worst case |
 | --- | ---: | ---: | ---: |
 | Initial dashboard load / F-03 share-link hydration | **0 from phase 2** | **0 additional** | **0 additional** |
 | Filter source samples, export CSV/JSON, or render investigation queue | **0** | **0** | **0** |
@@ -16,7 +16,7 @@ The official GitHub REST [workflow-run detail](https://docs.github.com/en/rest/a
 | Collapse/reopen same successfully fetched run evidence | **0** | **0** | **0** |
 | Switch repositories or refresh Actions | **0 new detail requests** | **0 new detail requests** | **0 new detail requests** |
 
-Existing ordinary repository selection remains **two NEXUS origin GETs / at most seven GitHub GETs** (Q-05); normal PR check/review detail remains **one origin + at most three upstream GETs** (F-04 phase 1). Phase 2 does **not** run automatically.
+Existing ordinary repository selection remains **two NEXUSENA origin GETs / at most seven GitHub GETs** (Q-05); normal PR check/review detail remains **one origin + at most three upstream GETs** (F-04 phase 1). Phase 2 does **not** run automatically.
 
 ## Implementation
 
@@ -52,5 +52,5 @@ Two early test errors were corrected before final pass: a malformed string-expre
 
 - **F-04 phases 1 and 2:** source-implemented, manually verified offline. Actual source data and job/step results on a newly authorized SSO Preview **not verified**. F-01/02/03 similarly remain GitHub-only.
 - **F-05:** historical run/PR trend analytics **not implemented**. The existing 10-run sample does not establish an evenly spaced trend or a reliable full-period metric. Any time-series analytics require an explicitly cost-reviewed source and sample/window validity.
-- **R-04/R-05/R-06:** owner-authenticated Preview visual/runtime tests, human Safari/screen-reader/device signoff and independent live Vercel Redis proof remain pending; issue [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) stays open.
+- **R-04/R-05/R-06:** owner-authenticated Preview visual/runtime tests, human Safari/screen-reader/device signoff and independent live Vercel Redis proof remain pending; issue [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) stays open.
 - Current protected Preview continues serving **`599ced7`**, Production **`74cd0e3`**. Git auto-deploy is disabled and this development work is **not** approval to deploy. No hosted GitHub Actions/CircleCI, paid plans, secret inspection, SSO bypass, WAF/env changes, Upstash quota stress or Production request.

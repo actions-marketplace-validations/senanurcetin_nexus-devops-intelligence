@@ -1,16 +1,16 @@
 # Community maintenance, reproducible installation and release playbook
 
-**State:** DRAFT MANUAL PROCESS — **NO-GO** as of 18 October 2026. The Docker installer entered `main` with [PR #80](https://github.com/senanurcetin/nexus-devops-intelligence/pull/80) (merged 28 October 2026) but has not been accepted on Windows/Ubuntu or released. The commands below are a **future acceptance protocol**, not a transcript of executed commands. An older Vercel deployment is not a local Community release.
+**State:** DRAFT MANUAL PROCESS — **NO-GO** as of 18 October 2026. The Docker installer entered `main` with [PR #80](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/80) (merged 28 October 2026) but has not been accepted on Windows/Ubuntu or released. The commands below are a **future acceptance protocol**, not a transcript of executed commands. An older Vercel deployment is not a local Community release.
 
 ## 1. Preparation and immutable identity
 
-- Read [release decision](NEXUS_COMMUNITY_RELEASE_DECISION_2026-10-18.md), [#81 acceptance checklist](https://github.com/senanurcetin/nexus-devops-intelligence/issues/81), [security policy](../SECURITY.md), [architecture](architecture.md) and [contribution guide](../CONTRIBUTING.md).
+- Read [release decision](NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md), [#81 acceptance checklist](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/81), [security policy](../SECURITY.md), [architecture](architecture.md) and [contribution guide](../CONTRIBUTING.md).
 - Work only on a local clone on a developer-controlled Windows or Ubuntu machine with a checked Docker daemon and adequate free storage. Host Docker Desktop/Engine usage and licenses remain the machine owner's responsibility.
-- Confirm exact **full 40-character** SHA of proposed merged candidate. Do **not** assume that `main`, `latest`, `0.1.0`, a previous Preview or `nexus-devops-community:local` refers to that source. Replace the placeholder below only with a recorded reviewed SHA.
+- Confirm exact **full 40-character** SHA of proposed merged candidate. Do **not** assume that `main`, `latest`, `0.1.0`, a previous Preview or `nexusena-devops-community:local` refers to that source. Replace the placeholder below only with a recorded reviewed SHA.
 
 ```bash
-git clone https://github.com/senanurcetin/nexus-devops-intelligence.git
-cd nexus-devops-intelligence
+git clone https://github.com/senanurcetin/nexusena-devops-intelligence.git
+cd nexusena-devops-intelligence
 git fetch origin
 git checkout --detach <APPROVED_40_CHAR_COMMIT_SHA>
 git rev-parse HEAD
@@ -48,8 +48,8 @@ docker compose config
 docker compose build --no-cache
 docker compose up -d
 docker compose ps
-docker compose port nexus 3000
-docker compose logs --tail=100 nexus
+docker compose port nexusena 3000
+docker compose logs --tail=100 nexusena
 ```
 
 - The **host** published address must be `127.0.0.1:3000`; check using `docker compose port`, host socket/firewall inspection, and a bounded local request. Docker `HOSTNAME=0.0.0.0` inside the container is acceptable only because host publishing remains loopback-restricted.
@@ -87,7 +87,7 @@ Before any upgrade, record the **previous tested 40-char SHA and local image dig
 4. Rerun host-port, invalid API, health and nonroot checks; record restoration or **FAILED** with true SHA/digest.
 5. Report any outage or dangerous exposure through [SECURITY.md](../SECURITY.md) privately if appropriate. Do not delete customer logs without a separate retention agreement.
 
-Vercel rollback must follow the entirely separate [existing protected hosted runbook](NEXUS_MANUAL_RELEASE_RUNBOOK_2026-10-14.md) with explicit owner approval and exact deployment IDs. Never call a local Docker rebuild a Vercel rollback.
+Vercel rollback must follow the entirely separate [existing protected hosted runbook](NEXUSENA_MANUAL_RELEASE_RUNBOOK_2026-10-14.md) with explicit owner approval and exact deployment IDs. Never call a local Docker rebuild a Vercel rollback.
 
 ## 5. Release/version and changelog rules
 
@@ -106,7 +106,7 @@ Vercel rollback must follow the entirely separate [existing protected hosted run
 | Every accepted code PR | Unit tests, TypeScript/build, targeted route and security regression, scope/review checks | Exact SHA and exit codes |
 | Before any public release | Windows + Ubuntu clean-install acceptance and rollback rehearsal | Recorded environment, sanitized logs, digest |
 | After voluntary feedback | Triage private security, reproducible bug reports and feature requests without collecting tokens | Redacted issue URL and explicit owner/priority |
-| Before a paid installation promise | Check [commercial issue #85](https://github.com/senanurcetin/nexus-devops-intelligence/issues/85), customer scope/support SLA and rights to use MIT software; no payment claim without real fulfillment | Reviewed scope and quote |
+| Before a paid installation promise | Check [commercial issue #85](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/85), customer scope/support SLA and rights to use MIT software; no payment claim without real fulfillment | Reviewed scope and quote |
 
 ## 7. Reusable, currently blank release receipt
 
@@ -130,4 +130,4 @@ Approval: NOT GRANTED
 Release decision: NO-GO
 ```
 
-See [first contributor onboarding](COMMUNITY_FIRST_CONTRIBUTION.md) and the [source-based decision ledger](NEXUS_COMMUNITY_RELEASE_DECISION_2026-10-18.md).
+See [first contributor onboarding](COMMUNITY_FIRST_CONTRIBUTION.md) and the [source-based decision ledger](NEXUSENA_COMMUNITY_RELEASE_DECISION_2026-10-18.md).

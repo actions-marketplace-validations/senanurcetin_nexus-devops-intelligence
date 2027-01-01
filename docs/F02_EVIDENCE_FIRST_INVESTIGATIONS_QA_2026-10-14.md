@@ -27,7 +27,7 @@ Disposable Vercel Sandbox, exact feature branch checked out, Node 24.
 | Real Chromium **375px** | Four source-backed recommendations; priorities high/high/medium/info; evidence reason/next step visible; canonical PR GitHub link copied to **actual browser clipboard** and read back exactly |
 | Chromium **375px**, clipboard permission rejected fixture | Accurate **Clipboard unavailable** message instead of a false success; original secure GitHub record link remains |
 | Real Chromium **1280px** | Clipboard write/read, focus and queue checks passed |
-| All three Chromium runs | Two intercepted initial NEXUS panel GETs; **zero additional** API calls for copying or reviewing the DOM, zero uncaught JS exceptions, zero page horizontal overflow, keyboard-visible focus, zero axe WCAG 2/2.1 A/AA violations (27–28 passed rules) |
+| All three Chromium runs | Two intercepted initial NEXUSENA panel GETs; **zero additional** API calls for copying or reviewing the DOM, zero uncaught JS exceptions, zero page horizontal overflow, keyboard-visible focus, zero axe WCAG 2/2.1 A/AA violations (27–28 passed rules) |
 
 Browser sources were **controlled fixtures**. They are not a claim about live GitHub PR status or the actual SSO-protected Preview. GitHub API smoke was separate local read-only public API access and **not** a live Vercel Redis quota test.
 
@@ -37,4 +37,4 @@ Browser sources were **controlled fixtures**. They are not a claim about live Gi
 
 No GitHub Actions/CircleCI, paid feature, dependency change, preview or production redeploy, WAF or SSO change, live shared Upstash quota load, secret access, browser SSO bypass or GitHub write API call. Current protected Preview deployment **`dpl_Beyxk5vGuDcvx5XDD4gVdsbUX9tg`** remains on immutable app source **`599ced7`**, and Production **`dpl_9fXGATNHhyhNVrN1i47k3BU4u5K5`** on old **`74cd0e3`**. Neither presently displays F-01/F-02 until independently approved, pinned-SHA redeployment.
 
-Human authenticated Preview design acceptance (R-04), screen-reader/physical-device/Safari (R-05) and live independent Vercel multi-instance Redis acceptance ([issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7)) remain unverified. Owner deferred further screenshot collection.
+Human authenticated Preview design acceptance (R-04), screen-reader/physical-device/Safari (R-05) and live independent Vercel multi-instance Redis acceptance ([issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7)) remain unverified. Owner deferred further screenshot collection.

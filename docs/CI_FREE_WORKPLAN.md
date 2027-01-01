@@ -1,22 +1,22 @@
-# NEXUS DevOps Intelligence — CI'sız ürün geliştirme planı
+# NEXUSENA DevOps Intelligence — CI'sız ürün geliştirme planı
 
-**Revizyon:** 13 Ekim 2026 · **Depo:** https://github.com/senanurcetin/nexus-devops-intelligence  
+**Revizyon:** 13 Ekim 2026 · **Depo:** https://github.com/senanurcetin/nexusena-devops-intelligence  
 **Çalışma modeli:** GitHub üzerinde sürüm kontrollü geliştirme; kısa süreli bulut sandbox'larında manuel doğrulama. Kullanıcının bilgisayarına kurulum yok.  
 **İlk sürüm hedefi:** Public GitHub repository'lerinde CI geçmişi, açık PR durumları ve kanıta dayalı öncelikli inceleme önerilerini güvenilir biçimde sunan, halka açık, salt okunur MVP.
 
 ## Güvenlik güncellemesi — 13 Ekim 2026
 
-- [x] [PR #3](https://github.com/senanurcetin/nexus-devops-intelligence/pull/3) birleştirildi; [issue #2](https://github.com/senanurcetin/nexus-devops-intelligence/issues/2) çözüldü.
+- [x] [PR #3](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/3) birleştirildi; [issue #2](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/2) çözüldü.
 - [x] Next.js `15.5.27`, PostCSS `8.5.30` ve Sharp `0.35.5`; `package.json` ile npm'in oluşturduğu `package-lock.json` birlikte commit edildi.
 - [x] Yeni dalın commit'inden temiz `npm ci --no-audit --no-fund`, `npm test` (**33/33**), `npm run typecheck` ve `npm run build` başarılı.
 - [x] `npm audit --omit=dev --json`: doğrulama anında **0 üretim bağımlılığı bulgusu** (önce 1 kritik + 2 yüksek).
-- [x] **Bağımsız paneller ve WAF 429 gösterimi:** [PR #8](https://github.com/senanurcetin/nexus-devops-intelligence/pull/8) birleştirildi. 6 yeni test dahil **39/39 başarılı**, TypeScript/build geçti ve full npm audit 0 bulgu gösterdi. Chromium 375/768/1440 üzerinde mocked Actions 503 + geciken PR 429 davranışı, axe A/AA 0 ihlal. [QA kanıtı](independent-panel-qa-2026-10-13.md).
-- [x] **Güvenlik HTTP başlıkları:** [PR #9](https://github.com/senanurcetin/nexus-devops-intelligence/pull/9) `main` dalına birleştirildi. 2 yeni test dahil **41/41 başarılı**, TypeScript/build/tam npm audit ve canlı veriye dayalı HTTP smoke testi geçti. CSP yalnızca frame/object/base politikalarını içeriyor; tam script/style CSP veya WAF etkinleştirmesi değildir.
+- [x] **Bağımsız paneller ve WAF 429 gösterimi:** [PR #8](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/8) birleştirildi. 6 yeni test dahil **39/39 başarılı**, TypeScript/build geçti ve full npm audit 0 bulgu gösterdi. Chromium 375/768/1440 üzerinde mocked Actions 503 + geciken PR 429 davranışı, axe A/AA 0 ihlal. [QA kanıtı](independent-panel-qa-2026-10-13.md).
+- [x] **Güvenlik HTTP başlıkları:** [PR #9](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/9) `main` dalına birleştirildi. 2 yeni test dahil **41/41 başarılı**, TypeScript/build/tam npm audit ve canlı veriye dayalı HTTP smoke testi geçti. CSP yalnızca frame/object/base politikalarını içeriyor; tam script/style CSP veya WAF etkinleştirmesi değildir.
 - [x] **Firefox tarayıcı kontrolü:** Firefox 157 + axe-core, 375/768/1440 genişliklerde HTTP 200, yatay taşma yok, form doğrulaması ve klavye odağı başarılı; otomatik WCAG A/AA **0 ihlal**. [Kanıt](firefox-browser-qa-2026-10-13.md). API yanıtları kontrollü 503 mock idi; gerçek API smoke testi ayrı.
-- [x] **Actions sonuç sınıflandırması:** [PR #10](https://github.com/senanurcetin/nexus-devops-intelligence/pull/10) ile `cancelled/skipped/neutral` bekleyen sayılmıyor, tamamlanmış `timed_out/startup_failure` hata sayılıyor. 4 yeni test dahil **45/45** başarılı, TypeScript/build/HTTP smoke geçti.
+- [x] **Actions sonuç sınıflandırması:** [PR #10](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/10) ile `cancelled/skipped/neutral` bekleyen sayılmıyor, tamamlanmış `timed_out/startup_failure` hata sayılıyor. 4 yeni test dahil **45/45** başarılı, TypeScript/build/HTTP smoke geçti.
 - [x] **WebKit motoru:** WebKit 27.2 ve axe-core 4.11 ile 375/768/1440 px'de yatay taşma ve JavaScript hatası yok, klavye odağı ve form hataları doğru, otomatik WCAG A/AA **0 ihlal**. [Kanıt](webkit-browser-qa-2026-10-13.md).
-- [ ] **Yayın engelleri devam ediyor:** Vercel genelinde API hız sınırı ([issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7)), kapsamlı manuel ekran okuyucu/cross-browser kontrolü ve manuel preview uçtan uca doğrulaması.
-- [x] **Tailwind CSS 4.3.3 geçişi:** [PR #6](https://github.com/senanurcetin/nexus-devops-intelligence/pull/6) birleştirildi; [issue #4](https://github.com/senanurcetin/nexus-devops-intelligence/issues/4) kapatıldı. Tam `npm audit` (geliştirme bağımlılıkları dahil) kontrol anında **0 bulgu** verdi; 33/33 test, typecheck ve build başarılı.
+- [ ] **Yayın engelleri devam ediyor:** Vercel genelinde API hız sınırı ([issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7)), kapsamlı manuel ekran okuyucu/cross-browser kontrolü ve manuel preview uçtan uca doğrulaması.
+- [x] **Tailwind CSS 4.3.3 geçişi:** [PR #6](https://github.com/senanurcetin/nexusena-devops-intelligence/pull/6) birleştirildi; [issue #4](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/4) kapatıldı. Tam `npm audit` (geliştirme bağımlılıkları dahil) kontrol anında **0 bulgu** verdi; 33/33 test, typecheck ve build başarılı.
 
 ## 0. Doğrulanmış mevcut durum
 
@@ -34,21 +34,21 @@
 | GitHub Actions / CircleCI | KULLANILMADI | Depoda workflow config yok |
 | Route-handler entegrasyon testleri | TAMAM | Gerçek NextRequest/NextResponse kullanılarak mock yanıt testleri; 33 test başarılı |
 | Etkileşimli browser / erişilebilirlik testi | KISMİ TAMAM | Chromium 375/768/1440 responsive, repo değiştirme; axe WCAG 2/2.1 A/AA kontrolünde 375/1440 için 0 ihlal; manuel ekran okuyucu ve cross-browser bekliyor |
-| Halka açık yayın | EKSİK | Vercel NEXUS projesi henüz canlı değil |
+| Halka açık yayın | EKSİK | Vercel NEXUSENA projesi henüz canlı değil |
 
 **Not:** Güncel Tailwind 4 kodu 33/33 test, tam TypeScript, production build, tam npm audit ve browser/axe kontrollerinden manuel bulut ortamında geçti. Ayrıntılar: [browser QA kaydı](tailwind4-browser-audit-2026-10-13.md). Bu bir public deploy veya tüm erişilebilirlik kriterlerinin manuel onayı değildir.
 
 ## Kalan yayın öncesi güvenlik işleri
 
-- [ ] **Vercel WAF:** Hobby planda kullanılabilen tek bir rate-limit kuralıyla her iki public API endpoint'ini kapsa. Kuralı yayınlamadan önce Vercel fiyatlandırma koşullarını ve olası kullanım ücretlerini değerlendir. [Issue #7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7).
-- [ ] **Tarayıcı kapsamı:** Chromium responsive, form validasyonu, geçerli repo seçimi ve eski yanıt yarış durumu geçti; manuel ekran okuyucu, kapsamlı klavye ve cross-browser denetimi devam ediyor. [Issue #5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5).
-- [ ] **Manuel preview:** Gerekli kontrollerden sonra yalnızca ayrı NEXUS Vercel projesinden, Git auto-deploy olmadan paylaşılabilir önizleme üret; URL'yi gerçek browser ve HTTP testlerinden geçir.
+- [ ] **Vercel WAF:** Hobby planda kullanılabilen tek bir rate-limit kuralıyla her iki public API endpoint'ini kapsa. Kuralı yayınlamadan önce Vercel fiyatlandırma koşullarını ve olası kullanım ücretlerini değerlendir. [Issue #7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7).
+- [ ] **Tarayıcı kapsamı:** Chromium responsive, form validasyonu, geçerli repo seçimi ve eski yanıt yarış durumu geçti; manuel ekran okuyucu, kapsamlı klavye ve cross-browser denetimi devam ediyor. [Issue #5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5).
+- [ ] **Manuel preview:** Gerekli kontrollerden sonra yalnızca ayrı NEXUSENA Vercel projesinden, Git auto-deploy olmadan paylaşılabilir önizleme üret; URL'yi gerçek browser ve HTTP testlerinden geçir.
 
 ## Değişmez kısıtlar
 
 1. **GitHub Actions, CircleCI, GitLab CI ve benzeri CI çalıştırılmayacak**; workflow config dosyası eklenmeyecek.
 2. Kullanıcının bilgisayarında terminal, npm kurulumu veya yerel çalışma talep edilmeyecek.
-3. Ops-Copilot'a yeni NEXUS ürün kodu eklenmeyecek.
+3. Ops-Copilot'a yeni NEXUSENA ürün kodu eklenmeyecek.
 4. GitHub'a kod gönderilebilir; her değişiklikten sonra manuel cloud doğrulama yapılacak. Git tabanlı otomatik Vercel dağıtımı açılmayacak.
 5. Public MVP yalnızca anonim, sınırlandırılmış ve salt okunur GitHub REST API erişimi kullanacak. Tokenlar istemciye iletilmeyecek.
 6. GitHub PR mergeability belirsizliği, gerçek CI testi ve faturalandırma dakika bilgisi olduğu izlenimi oluşturulmayacak.
@@ -91,7 +91,7 @@
 
 ## Sprint 4 — Yayın hazırlığı ve manuel preview (P1)
 
-- [ ] Ayrı Vercel NEXUS projesini kontrol et: `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe`. Proje Ops-Copilot'a bağlı olmayacak.
+- [ ] Ayrı Vercel NEXUSENA projesini kontrol et: `prj_sbU4ylt4OV4fLkcog3VpSr2fEXYe`. Proje Ops-Copilot'a bağlı olmayacak.
 - [ ] Mevcut Vercel Hobby kota ve maliyet koşullarını kontrol et. **Git push ile otomatik deploy kapalı kalacak.**
 - [ ] Kaynağı doğrulanan SHA'dan **tek seferlik manuel preview** dağıtımı oluştur.
 - [ ] Preview URL'sinde gerçek API ve browser kontrolünü yeniden yap.

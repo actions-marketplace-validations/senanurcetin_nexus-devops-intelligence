@@ -1,7 +1,7 @@
 # R1 — Clean current-main source QA and immutable release candidate (offline)
 
 **Date:** 14 October 2026 (Europe/Istanbul).
-**Repository:** senanurcetin/nexus-devops-intelligence.
+**Repository:** senanurcetin/nexusena-devops-intelligence.
 **Exact 40-character code and docs SHA tested:** `2df2ea635fd57b0d9f4d852818f6de55e0f1e3ce`.
 **Status:** R1 **DONE_OFFLINE**, not a deployed / owner-approved release candidate.
 **Change type since previous source verification:** PR #61 fixed the manual protected Redis diagnostic, with no application client/runtime modification. This record explicitly reruns the whole available QA suite on the merged `main`, not merely the older PR branch.
@@ -24,7 +24,7 @@ GitHub SHA was fetched with a shallow checkout into an ephemeral Node 24 Amazon 
 
 Manual browser tools `playwright-core@1.64.0` / `axe-core@4.11.0` were installed **without saving to the repository**. The first Firefox run was interrupted when the disposable sandbox expired; that run is **not claimed as a pass**. A freshly resumed sandbox re-started the *same checked-out source* and completed a new Firefox **11/11 pass**. Chromium completed before the interruption.
 
-In all completed browser fixture scenarios: zero unexpected external navigation, zero uncaught page JS errors, zero whole-page horizontal overflow and zero **automatically detected** WCAG 2/2.1 A/AA axe violations. API interception returned only source-valid fixture data. No valid real GitHub or Upstash API traffic was used, and no NEXUS Preview/Production deployment occurred.
+In all completed browser fixture scenarios: zero unexpected external navigation, zero uncaught page JS errors, zero whole-page horizontal overflow and zero **automatically detected** WCAG 2/2.1 A/AA axe violations. API interception returned only source-valid fixture data. No valid real GitHub or Upstash API traffic was used, and no NEXUSENA Preview/Production deployment occurred.
 
 **Scope limitations:** page-JS budget is not a whole CSS/network/Core Web Vitals measurement. Automated axe is not a human screen-reader or Safari test. Playwright WebKit **not passed**: on the supported Microsoft Ubuntu 24.04 browser image, the connected Vercel Sandbox cannot directly run an external Microsoft container image; custom images require deployment into Vercel Container Registry. The existing Amazon Linux host has ICU 67 and lacks browser ICU 74, GTK/GStreamer/Flite. Neither image migration nor paid external registry service is authorized merely by this QA.
 
@@ -45,4 +45,4 @@ The owner has **not** authorized a new exact-SHA protected Preview, any addition
 - **R9/G06 / Issue #7:** actual independent Vercel Function instances and measured Redis attribution; source-only local/fake counters insufficient.
 - **R12/G07:** separate owner Production authorization, deployment identity, rollback and narrow post-release smoke.
 
-**Status statement:** R1 clean **offline** evidence is COMPLETE; the NEXUS product is **not verified for current-source live Preview or Production release**.
+**Status statement:** R1 clean **offline** evidence is COMPLETE; the NEXUSENA product is **not verified for current-source live Preview or Production release**.

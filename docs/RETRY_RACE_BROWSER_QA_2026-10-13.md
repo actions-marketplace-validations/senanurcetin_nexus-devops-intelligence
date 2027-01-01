@@ -1,6 +1,6 @@
 # Targeted retry and stale-response verification (2026-10-13)
 
-**Scope:** NEXUS DevOps Intelligence browser reliability and free-tier request conservation. Tests ran manually against a temporary local production build in an isolated **Vercel Sandbox**. The API handlers in the browser fixtures were intercepted by Playwright; **those fixtures are not represented as real GitHub data**. The separate `npm run smoke:http` test used real read-only public GitHub endpoints.
+**Scope:** NEXUSENA DevOps Intelligence browser reliability and free-tier request conservation. Tests ran manually against a temporary local production build in an isolated **Vercel Sandbox**. The API handlers in the browser fixtures were intercepted by Playwright; **those fixtures are not represented as real GitHub data**. The separate `npm run smoke:http` test used real read-only public GitHub endpoints.
 
 ## Change
 
@@ -29,5 +29,5 @@ For browser testing, `playwright-core`, `@sparticuz/chromium` and `axe-core` wer
 
 - No GitHub Actions/CircleCI or automatic Git-triggered Vercel deployment was used.
 - No Upstash credentials were read; the Vercel project's **Production-only Sensitive** variables remained untouched. **Preview** still lacks Redis variables, so no Redis-enabled protected preview was claimed.
-- Merging this change **does not deploy it to production**. Issue [#7](https://github.com/senanurcetin/nexus-devops-intelligence/issues/7) stays open pending real Redis cross-instance enforcement with the correct deployed SHA and free-tier acceptance.
-- Issue [#5](https://github.com/senanurcetin/nexus-devops-intelligence/issues/5) stays open until **human NVDA/VoiceOver and real-device visual approval**. Axe and Playwright are necessary automation, not a substitute for human acceptance.
+- Merging this change **does not deploy it to production**. Issue [#7](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/7) stays open pending real Redis cross-instance enforcement with the correct deployed SHA and free-tier acceptance.
+- Issue [#5](https://github.com/senanurcetin/nexusena-devops-intelligence/issues/5) stays open until **human NVDA/VoiceOver and real-device visual approval**. Axe and Playwright are necessary automation, not a substitute for human acceptance.
